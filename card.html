@@ -5,8 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Loyalty barcode — PrivacyCard</title>
   <meta name="description" content="Scan this loyalty card barcode at the supermarket till to get member prices." />
-  <meta name="theme-color" content="#0f1115" />
+  <meta name="theme-color" content="#f2eee5" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2eee5'/%3E%3Cpath d='M6 8h2v16H6zm4 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h2v16h-2zm4 0h1v16h-1z' fill='%231a1813'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -22,103 +26,99 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/">
-        <span class="badge">PC</span>
+      <a class="logo" href="/" aria-label="PrivacyCard home">
+        <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M0 0h2v18H0zm4 0h1v18H4zm3 0h3v18H7zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h1v18h-1zm2 0h2v18h-2z" fill="currentColor"/></svg>
         <span>PrivacyCard</span>
       </a>
       <nav class="site-nav">
         <a href="/">Cards</a>
-        <a href="/conversation.html">Conversation starters</a>
         <a href="/about.html">About</a>
       </nav>
     </header>
 
-    <a class="back-link" href="/">← All supermarkets</a>
+    <a class="back-link" href="/">← all cards</a>
 
-    <div id="card" class="card-panel">
-      <p style="color:var(--muted)">Loading…</p>
-    </div>
+    <main id="card" class="card-panel">
+      <p class="empty">Loading…</p>
+    </main>
 
     <footer>
-      <span>© <span id="year"></span> PrivacyCard · <a href="/sitemap.xml">Sitemap</a></span>
+      <span>© <span id="year"></span> PrivacyCard · <a href="/about.html">About</a> · <a href="/sitemap.xml">Sitemap</a></span>
       <span>Made by <a href="https://meertens.dev">Roland Meertens</a></span>
     </footer>
   </div>
 
   <script src="stores.js"></script>
+  <script src="site.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    function qs(name) {
-      const m = new URLSearchParams(location.search).get(name);
-      return m || '';
-    }
-
-    const id = qs('id');
+    const id = new URLSearchParams(location.search).get('id') || '';
     const store = STORES.find(s => s.id === id);
     const card = document.getElementById('card');
 
     if (!store) {
-      card.innerHTML = '<h1>Card not found</h1><p>Try one from <a href="/">the list</a>.</p>';
+      card.innerHTML = '<div class="card-head"><h1>Card not found</h1><p class="lead">Pick one from <a href="/">the list</a>.</p></div>';
     } else {
       const isQR = (store.format || '').toUpperCase() === 'QR';
       const codeWord = isQR ? 'QR code' : 'barcode';
+      const esc = PC.escape;
 
       document.title = `${store.name} ${store.program} ${codeWord} — PrivacyCard`;
       const desc = `Scan this ${store.name} ${store.program} ${codeWord} at the till for member prices. No sign-up needed.`;
       document.querySelector('meta[name=description]').setAttribute('content', desc);
 
       card.innerHTML = `
-        <h1>${store.emoji} ${store.name}</h1>
-        <p class="lead">${store.program} · ${store.country}</p>
-        <div class="barcode-stage${isQR ? ' qr' : ''}">
-          <svg id="barcode"></svg>
+        <div class="card-head">
+          <h1>${esc(store.name)}</h1>
+          <p class="lead">${esc(store.program)} · ${esc(store.country)}</p>
         </div>
-        <div style="text-align:center; margin: 4px 0 14px;">
-          <span class="code-text" id="codeText">${store.code}</span>
+        <div class="scan-card${PC.isLight(store.color) ? ' light' : ''}" style="--brand:${esc(store.color)}">
+          <div class="label"><span>${esc(store.program)}</span><span>${PC.countryCode(store)}</span></div>
+          <div class="barcode-stage${isQR ? ' qr' : ''}">
+            <svg id="barcode"></svg>
+            <span class="code-text" id="codeText">${PC.groupDigits(esc(store.code))}</span>
+          </div>
         </div>
-        <div class="notice">${store.note}</div>
         <div class="actions">
-          <button class="btn primary" id="fullscreen">Fullscreen for scan</button>
+          <button class="btn primary" id="fullscreen">Show full screen</button>
           <button class="btn" id="copy">Copy number</button>
         </div>
-        <p style="color:var(--muted); margin-top:18px; font-size:0.9rem;">
-          Tip: turn screen brightness up so the scanner reads the ${codeWord} reliably.
-        </p>
+        <dl class="card-notes">
+          <dt>Note</dt><dd>${esc(store.note)}</dd>
+          <dt>Tip</dt><dd>Turn your screen brightness up so the scanner reads the ${codeWord} first time.</dd>
+        </dl>
       `;
 
       function renderQR(target, cellSize) {
         const qr = qrcode(0, 'M');
         qr.addData(store.code);
         qr.make();
-        target.innerHTML = qr.createSvgTag({ cellSize: cellSize, margin: 2 });
+        target.outerHTML = qr.createSvgTag({ cellSize: cellSize, margin: 2 });
       }
 
       try {
         if (isQR) {
-          renderQR(document.querySelector('.barcode-stage'), 6);
+          renderQR(document.getElementById('barcode'), 6);
         } else {
-          JsBarcode("#barcode", store.code, {
-            format: store.format || "EAN13",
+          JsBarcode('#barcode', store.code, {
+            format: store.format || 'CODE128',
             width: 2.6,
             height: 110,
-            displayValue: true,
-            fontSize: 16,
+            displayValue: false,
             margin: 8,
-            background: "#ffffff",
-            lineColor: "#000000"
+            background: '#ffffff',
+            lineColor: '#000000'
           });
         }
       } catch (err) {
-        document.querySelector('.barcode-stage').innerHTML =
-          '<p style="color:#b00">Could not render ' + codeWord + ': ' + err.message + '</p>';
+        document.getElementById('barcode').outerHTML =
+          '<p class="empty">Could not draw the ' + codeWord + ': ' + esc(err.message) + '</p>';
       }
 
       document.getElementById('copy').addEventListener('click', () => {
         navigator.clipboard.writeText(store.code).then(() => {
           const b = document.getElementById('copy');
           const old = b.textContent;
-          b.textContent = 'Copied!';
+          b.textContent = 'Copied';
           setTimeout(() => b.textContent = old, 1500);
         });
       });
@@ -126,22 +126,22 @@
       document.getElementById('fullscreen').addEventListener('click', () => {
         const overlay = document.createElement('div');
         overlay.className = 'scan-overlay';
-        const hint = '<div class="scan-hint">Tap anywhere to close · tap code to rotate</div>';
-        overlay.innerHTML = `<div class="scan-code"><svg id="bigBarcode"></svg></div>${hint}`;
+        const hint = '<div class="scan-hint">tap anywhere to close · tap the code to rotate</div>';
+        overlay.innerHTML = `<svg id="bigBarcode"></svg>${hint}`;
         document.body.appendChild(overlay);
         try {
           if (isQR) {
-            renderQR(overlay.querySelector('.scan-code'), 12);
+            renderQR(overlay.querySelector('#bigBarcode'), 12);
           } else {
-            JsBarcode("#bigBarcode", store.code, {
-              format: store.format || "CODE128",
+            JsBarcode('#bigBarcode', store.code, {
+              format: store.format || 'CODE128',
               width: 3,
               height: 180,
               displayValue: true,
               fontSize: 22,
               margin: 12,
-              background: "#ffffff",
-              lineColor: "#000000"
+              background: '#ffffff',
+              lineColor: '#000000'
             });
           }
         } catch (err) {}
@@ -150,10 +150,9 @@
           e.stopPropagation();
           overlay.classList.toggle('rotated');
         });
-        overlay.addEventListener('click', () => overlay.remove());
-        const escHandler = e => {
-          if (e.key === 'Escape') { overlay.remove(); document.removeEventListener('keydown', escHandler); }
-        };
+        const close = () => { overlay.remove(); document.removeEventListener('keydown', escHandler); };
+        const escHandler = e => { if (e.key === 'Escape') close(); };
+        overlay.addEventListener('click', close);
         document.addEventListener('keydown', escHandler);
       });
     }

@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About — PrivacyCard by Roland Meertens</title>
   <meta name="description" content="PrivacyCard is a free site by Roland Meertens that shares loyalty card barcodes for supermarkets like Albert Heijn, Tesco, Sainsbury's and Lidl, so you get member discounts without signing up." />
-  <meta name="theme-color" content="#0f1115" />
+  <meta name="theme-color" content="#f2eee5" />
   <link rel="canonical" href="https://privacycard.meertens.dev/about.html" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   <meta property="og:title" content="About PrivacyCard — Roland Meertens" />
   <meta property="og:description" content="Why PrivacyCard exists and who made it." />
   <meta property="og:url" content="https://privacycard.meertens.dev/about.html" />
   <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2eee5'/%3E%3Cpath d='M6 8h2v16H6zm4 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h2v16h-2zm4 0h1v16h-1z' fill='%231a1813'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWYNZC7YH"></script>
@@ -39,19 +43,20 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/">
-        <span class="badge">PC</span>
+      <a class="logo" href="/" aria-label="PrivacyCard home">
+        <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M0 0h2v18H0zm4 0h1v18H4zm3 0h3v18H7zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h1v18h-1zm2 0h2v18h-2z" fill="currentColor"/></svg>
         <span>PrivacyCard</span>
       </a>
       <nav class="site-nav">
         <a href="/">Cards</a>
-        <a href="/conversation.html">Conversation starters</a>
-        <a href="/about.html">About</a>
+        <a href="/about.html" aria-current="page">About</a>
       </nav>
     </header>
 
-    <h1>About PrivacyCard</h1>
-    <div class="about-content">
+    <div class="prose-head">
+      <h1>About</h1>
+    </div>
+    <div class="prose">
       <p class="lead">
         PrivacyCard is a tiny free website that lists loyalty card barcodes
         for popular supermarkets. Show the barcode at the till and you
@@ -92,7 +97,7 @@
       <ul>
         <li>Pick a supermarket from the home page.</li>
         <li>The barcode (or QR code) renders client-side in your browser using <a href="https://github.com/lindell/JsBarcode">JsBarcode</a> and <a href="https://github.com/kazuhikoarase/qrcode-generator">qrcode-generator</a>.</li>
-        <li>Tap <em>Fullscreen for scan</em> and hold your phone under the scanner.</li>
+        <li>Tap <em>Show full screen</em> and hold your phone under the scanner.</li>
         <li>No accounts, no tracking beyond standard privacy-respecting analytics.</li>
       </ul>
 
@@ -101,7 +106,7 @@
         The numbers on this site are community-shared loyalty codes
         intended as a fallback for shoppers who don't want to register.
         If a code stops working at your local store, please
-        <a href="https://github.com/rmeertens/easycard/issues">open an
+        <a href="https://github.com/rmeertens/privacycard/issues">open an
         issue on GitHub</a> and I'll update it. PrivacyCard does not
         bypass payment or membership controls — it just saves you a
         signup form to get a publicly advertised discount.
@@ -116,7 +121,7 @@
       </p>
       <p>
         Suggestions, broken codes, or new supermarkets to add via code?
-        The <a href="https://github.com/rmeertens/easycard">GitHub repo</a>
+        The <a href="https://github.com/rmeertens/privacycard">GitHub repo</a>
         also works.
       </p>
     </div>
@@ -126,8 +131,6 @@
       <span>Made by <a href="https://meertens.dev">Roland Meertens</a></span>
     </footer>
   </div>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="site.js"></script>
 </body>
 </html>

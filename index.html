@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PrivacyCard — Loyalty card barcodes you can scan without registering</title>
   <meta name="description" content="Free supermarket loyalty card barcodes for Albert Heijn, Tesco, Sainsbury's, Lidl, Carrefour and more. Scan at the till to unlock member discounts without registering an account." />
-  <meta name="theme-color" content="#0f1115" />
+  <meta name="theme-color" content="#f2eee5" />
   <link rel="canonical" href="https://privacycard.meertens.dev/" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2eee5'/%3E%3Cpath d='M6 8h2v16H6zm4 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h2v16h-2zm4 0h1v16h-1z' fill='%231a1813'/%3E%3C/svg%3E" />
   <meta property="og:title" content="PrivacyCard — Loyalty card barcodes" />
   <meta property="og:description" content="Free supermarket loyalty barcodes. Scan to get the member discount without signing up." />
   <meta property="og:url" content="https://privacycard.meertens.dev/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -28,31 +32,41 @@
 <body>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/">
-        <span class="badge">PC</span>
+      <a class="logo" href="/" aria-label="PrivacyCard home">
+        <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M0 0h2v18H0zm4 0h1v18H4zm3 0h3v18H7zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h1v18h-1zm2 0h2v18h-2z" fill="currentColor"/></svg>
         <span>PrivacyCard</span>
       </a>
       <nav class="site-nav">
-        <a href="/">Cards</a>
-        <a href="/conversation.html">Conversation starters</a>
+        <a href="/" aria-current="page">Cards</a>
         <a href="/about.html">About</a>
       </nav>
     </header>
 
-    <h1>Loyalty card barcodes — no signup, just scan.</h1>
-    <p class="lead">
-      Pick a supermarket and show the barcode at the checkout. Get member-only
-      prices without filling in another sign-up form.
-    </p>
+    <section class="intro">
+      <div>
+        <h1>Member prices.<br /><em>No membership.</em></h1>
+        <p class="lead">
+          Shared loyalty card barcodes for supermarkets and chemists. Show
+          one at the till and you get the member price — no account, no app,
+          no email address.
+        </p>
+      </div>
+      <ol class="how">
+        <li><b>1</b> pick a shop</li>
+        <li><b>2</b> show the code at the till</li>
+        <li><b>3</b> pay the member price</li>
+      </ol>
+    </section>
 
     <div class="search-row">
-      <input id="search" type="search" placeholder="Search supermarket… (Albert Heijn, Tesco, Lidl)" autocomplete="off" />
+      <label for="search">Find</label>
+      <input id="search" type="search" placeholder="Tesco, Albert Heijn, Jumbo…" autocomplete="off" />
     </div>
 
-    <div id="grid" class="grid"></div>
+    <div id="groups"></div>
 
-    <p style="color:var(--muted); margin-top:28px; font-size:0.95rem;">
-      Missing a loyalty card? Email
+    <p class="missing">
+      Shop missing? Email
       <a href="mailto:privacycard@meertens.dev">privacycard@meertens.dev</a>
       and I'll add it.
     </p>
@@ -64,15 +78,60 @@
   </div>
 
   <script src="stores.js"></script>
+  <script src="site.js"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const grid = document.getElementById('grid');
+    const groupsEl = document.getElementById('groups');
     const search = document.getElementById('search');
+
+    function drawCode(store, strip) {
+      const isQR = (store.format || '').toUpperCase() === 'QR';
+      try {
+        if (isQR) {
+          const qr = qrcode(0, 'M');
+          qr.addData(store.code);
+          qr.make();
+          strip.insertAdjacentHTML('afterbegin', qr.createSvgTag({ cellSize: 2, margin: 0 }));
+        } else {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          strip.prepend(svg);
+          JsBarcode(svg, store.code, {
+            format: store.format || 'CODE128',
+            width: 2,
+            height: 60,
+            displayValue: false,
+            margin: 0,
+            background: 'transparent',
+            lineColor: '#1a1813'
+          });
+          svg.setAttribute('preserveAspectRatio', 'none');
+        }
+      } catch (err) { /* skip invalid codes */ }
+    }
+
+    function tile(s) {
+      const isQR = (s.format || '').toUpperCase() === 'QR';
+      const a = document.createElement('a');
+      a.className = 'store-card' + (PC.isLight(s.color) ? ' light' : '');
+      a.href = 'card.html?id=' + encodeURIComponent(s.id);
+      a.style.setProperty('--brand', s.color);
+      a.innerHTML = `
+        <div class="top">
+          <div>
+            <div class="store-name">${PC.escape(s.name)}</div>
+            <div class="store-program">${PC.escape(s.program)}</div>
+          </div>
+          <span class="cc" title="${PC.escape(s.country)}">${PC.countryCode(s)}</span>
+        </div>
+        <div class="strip${isQR ? ' qr' : ''}">
+          <span class="num">${PC.groupDigits(PC.escape(s.code))}</span>
+        </div>`;
+      drawCode(s, a.querySelector('.strip'));
+      return a;
+    }
 
     function render(filter) {
       const q = (filter || '').trim().toLowerCase();
-      grid.innerHTML = '';
+      groupsEl.innerHTML = '';
       const matches = STORES.filter(s =>
         !q ||
         s.name.toLowerCase().includes(q) ||
@@ -80,42 +139,29 @@
         s.country.toLowerCase().includes(q)
       );
       if (matches.length === 0) {
-        grid.innerHTML = '<p style="color:var(--muted)">No supermarkets matched. Try another name.</p>';
+        groupsEl.innerHTML = '<p class="empty">Nothing matches “' + PC.escape(filter.trim()) + '”.</p>';
         return;
       }
+
+      const groups = new Map();
       for (const s of matches) {
-        const a = document.createElement('a');
-        a.className = 'store-card';
-        a.href = 'card.html?id=' + encodeURIComponent(s.id);
-        const svgId = 'bc-' + s.id;
-        const isQR = (s.format || '').toUpperCase() === 'QR';
-        a.innerHTML = `
-          <div class="store-name">${s.emoji} ${s.name}</div>
-          <div class="store-program">${s.program}</div>
-          <div class="country">${s.country}</div>
-          <div class="swatch" style="background:${s.color}"></div>
-          <div class="mini-barcode${isQR ? ' qr' : ''}"><svg id="${svgId}"></svg></div>
-        `;
-        grid.appendChild(a);
-        try {
-          if (isQR) {
-            const qr = qrcode(0, 'M');
-            qr.addData(s.code);
-            qr.make();
-            document.getElementById(svgId).closest('.mini-barcode').innerHTML =
-              qr.createSvgTag({ cellSize: 3, margin: 1 });
-          } else {
-            JsBarcode('#' + svgId, s.code, {
-              format: s.format || 'CODE128',
-              width: 1.6,
-              height: 50,
-              displayValue: false,
-              margin: 0,
-              background: '#ffffff',
-              lineColor: '#000000'
-            });
-          }
-        } catch (err) { /* skip invalid */ }
+        const c = PC.primaryCountry(s);
+        if (!groups.has(c)) groups.set(c, []);
+        groups.get(c).push(s);
+      }
+
+      for (const [country, stores] of groups) {
+        const section = document.createElement('section');
+        section.className = 'group';
+        section.innerHTML = `
+          <div class="group-head">
+            <h2>${PC.escape(country)}</h2>
+            <span>${stores.length} ${stores.length === 1 ? 'card' : 'cards'}</span>
+          </div>
+          <div class="grid"></div>`;
+        const grid = section.querySelector('.grid');
+        stores.forEach(s => grid.appendChild(tile(s)));
+        groupsEl.appendChild(section);
       }
     }
 
