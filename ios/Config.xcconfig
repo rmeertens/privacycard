@@ -1,0 +1,9 @@
+// Shared build settings for all targets.
+// Private values (feedback URL, Apple team) live in Secrets.xcconfig, which is git-ignored.
+// Copy Secrets.example.xcconfig to Secrets.xcconfig and fill it in.
+// Without it the app builds fine, with feedback turned off.
+
+PC_FEEDBACK_URL =
+DEVELOPMENT_TEAM =
+
+#include? "Secrets.xcconfig"
