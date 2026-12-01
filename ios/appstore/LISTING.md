@@ -11,9 +11,10 @@ Paste these into App Store Connect → Apps → PrivacyCard.
 | SKU | privacycard-ios |
 | Primary category | Lifestyle |
 | Secondary category | Shopping |
-| Content rights | Does not contain, show or access third-party content |
+| Content rights | Your call: the app shows retailers' names and card numbers |
 | Age rating | All questions "None" / "No" → 4+ |
 | Price | Free |
+| Availability | United Kingdom, Netherlands, Belgium |
 
 ## Version 1.0
 **Promotional text (≤170)**
@@ -29,7 +30,7 @@ PrivacyCard puts shareable supermarket loyalty barcodes in one place, so you get
 • Search across all cards. Can't find your shop? Your search tells us which card to add next.
 • No accounts and no tracking. Searches and card reports are sent anonymously.
 
-Cards for shops in the UK and the Netherlands, with more on the way.
+Cards for shops in the UK, the Netherlands and Belgium, with more on the way.
 
 PrivacyCard is an independent project and is not affiliated with, endorsed by or sponsored by any of the retailers listed. Store and programme names belong to their owners.
 
@@ -47,8 +48,8 @@ matching `PrivacyInfo.xcprivacy`:
 
 | Data type | Used for | Linked to identity | Used for tracking |
 |---|---|---|---|
-| Search History | Analytics, App Functionality | No | No |
-| Usage Data → Product Interaction ("worked / didn't work" reports) | Analytics, App Functionality | No | No |
+| Search History | Analytics | No | No |
+| Usage Data → Product Interaction ("worked / didn't work" reports) | Analytics | No | No |
 
 Resulting label: "Data Not Linked to You: Search History, Usage Data".
 
@@ -57,7 +58,8 @@ Resulting label: "Data Not Linked to You: Search History, Usage Data".
 
 ## Screenshots
 `screenshots/iphone-6.9-*.png` are 1320×2868 (6.9" display, the one required iPhone size).
-Suggested order: 01-list, 02-card, 03-fullscreen, 04-qr, 06-about.
+App Store Connect now asks for 6.3" iPhone screenshots (1206×2622): use `screenshots/iphone-6.3-*.png`
+(taken on an iPhone 17 Pro simulator). Uploaded order: 01-list, 02-card, 07-report, 03-fullscreen, 04-qr.
 The app is iPhone-only, so no iPad screenshots are needed.
 Regenerate them with the UI tests (see `ios/README.md`).
 
