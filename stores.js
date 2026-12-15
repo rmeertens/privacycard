@@ -468,6 +468,17 @@ window.STORES = [
     note: "Scan at checkout to collect PRO-kaart savings and member deals."
   },
   {
+    id: "hubo",
+    name: "Hubo",
+    program: "Hubo Club",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#FFD200",
+    code: "2710000031116",
+    format: "CODE128",
+    note: "Scan at checkout to collect Hubo Club points and use member offers."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
