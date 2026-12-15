@@ -709,6 +709,17 @@ window.STORES = [
     note: "Scan or enter this myWalgreens membership number at checkout for member prices."
   },
   {
+    id: "staples-us",
+    name: "Staples",
+    program: "Easy Rewards",
+    country: "United States",
+    emoji: "🇺🇸",
+    color: "#CC0000",
+    code: "2474783905",
+    format: "CODE128",
+    note: "Scan or enter this Easy Rewards member number at checkout to earn points."
+  },
+  {
     id: "ikea-ca",
     name: "IKEA",
     program: "IKEA Family",
