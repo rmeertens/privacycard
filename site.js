@@ -42,7 +42,8 @@
 
     // "2623068685576" -> "2623 0686 8557 6", easier to read out or type in.
     groupDigits(code) {
-      return String(code).replace(/(.{4})(?=.)/g, '$1 ');
+      const s = String(code);
+      return /^\d+$/.test(s) ? s.replace(/(.{4})(?=.)/g, '$1 ') : s;
     },
 
     escape(s) {
