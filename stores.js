@@ -413,6 +413,17 @@ window.STORES = [
     note: "Scan at participating Air Miles partners to collect Air Miles."
   },
   {
+    id: "primera",
+    name: "Primera",
+    program: "PrimeraPas",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#D00070",
+    code: "2630025587224",
+    format: "CODE128",
+    note: "Scan at checkout to collect PrimeraPas points and use member offers."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
