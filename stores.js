@@ -369,6 +369,17 @@ window.STORES = [
     note: "Scan at checkout for Mijn Gall & Gall discounts and points."
   },
   {
+    id: "ici-paris-xl",
+    name: "ICI PARIS XL",
+    program: "ICI Member Card",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#7B2D83",
+    code: "2620420596976",
+    format: "CODE128",
+    note: "Scan at checkout for ICI Member discounts and points."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
@@ -439,6 +450,28 @@ window.STORES = [
     code: "6275980184221371444",
     format: "QR",
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "monoprix",
+    name: "Monoprix",
+    program: "Carte M’",
+    country: "France",
+    emoji: "🇫🇷",
+    color: "#E2001A",
+    code: "9240236806085",
+    format: "CODE128",
+    note: "Scan at checkout for Carte M’ member prices and rewards."
+  },
+  {
+    id: "picard",
+    name: "Picard",
+    program: "Picard&Nous",
+    country: "France",
+    emoji: "🇫🇷",
+    color: "#004B8D",
+    code: "9901048737686",
+    format: "CODE128",
+    note: "Scan at checkout for Picard&Nous immediate discounts and points."
   },
 
   // ─── Spain ────────────────────────────────────────────────────────
