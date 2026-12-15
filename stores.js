@@ -391,6 +391,17 @@ window.STORES = [
     note: "Scan at checkout to collect Goed voor elkaar points and use member offers."
   },
   {
+    id: "welkoop",
+    name: "Welkoop",
+    program: "Welkoop klantenpas",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#007A53",
+    code: "2800000000445553",
+    format: "CODE128",
+    note: "Scan at checkout to collect Welkoop points and use personal vouchers."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
