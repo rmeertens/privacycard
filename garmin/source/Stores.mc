@@ -249,6 +249,16 @@ module Stores {
                 :bars    => "110100111001010011000011011001100100110010001001111010011011100100100110111001001011000010100011000100111100101100011101011"
             },
             {
+                :id      => "decathlon-uk",
+                :name    => "Decathlon",
+                :program => "Decathlon Membership",
+                :country => "GB",
+                :code    => "2094818260655",
+                :format  => "CODE128",
+                :color   => 0x3643BA,
+                :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
+            },
+{
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
                 :program => "Bonuskaart",
@@ -429,6 +439,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "decathlon-be",
+                :name    => "Decathlon",
+                :program => "Decathlon Membership",
+                :country => "BE",
+                :code    => "2094818260655",
+                :format  => "CODE128",
+                :color   => 0x3643BA,
+                :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
+            },
+{
                 :id      => "ikea-de",
                 :name    => "IKEA",
                 :program => "IKEA Family",
@@ -439,6 +459,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "decathlon-de",
+                :name    => "Decathlon",
+                :program => "Decathlon Membership",
+                :country => "DE",
+                :code    => "2094818260655",
+                :format  => "CODE128",
+                :color   => 0x3643BA,
+                :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
+            },
+{
                 :id      => "ikea-fr",
                 :name    => "IKEA",
                 :program => "IKEA Family",
@@ -449,6 +479,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "decathlon-fr",
+                :name    => "Decathlon",
+                :program => "Decathlon Membership",
+                :country => "FR",
+                :code    => "2094818260655",
+                :format  => "CODE128",
+                :color   => 0x3643BA,
+                :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
+            },
+{
                 :id      => "monoprix",
                 :name    => "Monoprix",
                 :program => "Carte M’",
@@ -479,6 +519,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "decathlon-es",
+                :name    => "Decathlon",
+                :program => "Decathlon Membership",
+                :country => "ES",
+                :code    => "2094818260655",
+                :format  => "CODE128",
+                :color   => 0x3643BA,
+                :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
+            },
+{
                 :id      => "ikea-it",
                 :name    => "IKEA",
                 :program => "IKEA Family",
@@ -489,6 +539,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "decathlon-it",
+                :name    => "Decathlon",
+                :program => "Decathlon Membership",
+                :country => "IT",
+                :code    => "2094818260655",
+                :format  => "CODE128",
+                :color   => 0x3643BA,
+                :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
+            },
+{
                 :id      => "ikea-at",
                 :name    => "IKEA",
                 :program => "IKEA Family",
