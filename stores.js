@@ -380,6 +380,17 @@ window.STORES = [
     note: "Scan at checkout for ICI Member discounts and points."
   },
   {
+    id: "dekamarkt",
+    name: "DekaMarkt",
+    program: "Goed voor elkaar",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#007A3D",
+    code: "2601539880255",
+    format: "CODE128",
+    note: "Scan at checkout to collect Goed voor elkaar points and use member offers."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
