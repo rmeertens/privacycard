@@ -402,6 +402,17 @@ window.STORES = [
     note: "Scan at checkout to collect Welkoop points and use personal vouchers."
   },
   {
+    id: "air-miles",
+    name: "Air Miles",
+    program: "Air Miles",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#E6007E",
+    code: "2604965160861",
+    format: "CODE128",
+    note: "Scan at participating Air Miles partners to collect Air Miles."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
