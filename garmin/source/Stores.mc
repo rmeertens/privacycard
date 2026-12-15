@@ -409,6 +409,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "ikea-at",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "AT",
+                :code    => "6275980217210766917",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-us",
                 :name    => "IKEA",
                 :program => "IKEA Family",
