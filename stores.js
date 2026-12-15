@@ -234,6 +234,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at the till for Shell GO+ Rewards."
   },
+  {
+    id: "marks-and-spencer",
+    name: "M&S",
+    program: "Sparks",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#1A1A1A",
+    code: "982601331165745325",
+    format: "CODE128",
+    note: "Scan at the till for M&S Sparks."
+  },
 
   // ─── Netherlands ──────────────────────────────────────────────────
   {
@@ -290,5 +301,174 @@ window.STORES = [
     code: "2582000000344",
     format: "CODE128",
     note: "Scan at checkout for Gamma Voordeelpas discounts."
+  },
+  {
+    id: "praxis",
+    name: "Praxis",
+    program: "Praxis Plus",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#FFD500",
+    code: "2742105072770",
+    format: "CODE128",
+    note: "Scan at checkout for Praxis Plus discounts."
+  },
+  {
+    id: "karwei",
+    name: "Karwei",
+    program: "Club Karwei",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#1A1A1A",
+    code: "2619105093305",
+    format: "CODE128",
+    note: "Scan at checkout for Club Karwei discounts."
+  },
+  {
+    id: "decathlon",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
+
+  // ─── Ireland ──────────────────────────────────────────────────────
+  {
+    id: "dunnes-stores",
+    name: "Dunnes Stores",
+    program: "VALUEclub",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#1A1A1A",
+    code: "6017890100234642717",
+    format: "CODE128",
+    note: "Scan at checkout for Dunnes Stores VALUEclub."
+  },
+  {
+    id: "supervalu",
+    name: "SuperValu",
+    program: "Real Rewards",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#E31837",
+    code: "9826165504146180154",
+    format: "CODE128",
+    note: "Scan at the till for SuperValu Real Rewards prices."
+  },
+  {
+    id: "lidl-ie",
+    name: "Lidl Ireland",
+    program: "Lidl Plus",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#0050AA",
+    code: "775300070951705450",
+    format: "QR",
+    note: "Scan the QR code at the till for Lidl Plus Ireland prices."
+  },
+  {
+    id: "boots-ie",
+    name: "Boots Ireland",
+    program: "Advantage Card",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#05054B",
+    code: "633035700012201265537244",
+    format: "CODE128",
+    note: "Scan at the till for Boots Ireland Advantage Card prices."
+  },
+  {
+    id: "holland-and-barrett-ie",
+    name: "Holland & Barrett Ireland",
+    program: "Rewards for Life",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#004F36",
+    code: "2926002900576",
+    format: "QR",
+    note: "Scan the QR code at the till for Holland & Barrett Ireland member prices."
+  },
+  {
+    id: "subway-ie",
+    name: "Subway",
+    program: "Subway Rewards",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#008C15",
+    code: "1sIEc9Q||||",
+    format: "QR",
+    note: "Scan the QR code at the till for Subway Rewards."
+  },
+
+  // ─── Slovakia ─────────────────────────────────────────────────────
+  {
+    id: "billa-sk",
+    name: "Billa",
+    program: "Billa Bonus",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#FFD200",
+    code: "9940291487986",
+    format: "CODE128",
+    note: "Scan at checkout for Billa Bonus Club prices."
+  },
+  {
+    id: "coop-jednota",
+    name: "COOP Jednota",
+    program: "Nákupná karta",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#E30613",
+    code: "9995901095686",
+    format: "CODE128",
+    note: "Scan at checkout for COOP Jednota discounts."
+  },
+  {
+    id: "teta-sk",
+    name: "Teta",
+    program: "Teta klub",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#E2007A",
+    code: "0501900439728",
+    format: "CODE128",
+    note: "Scan at checkout for Teta klub member prices."
+  },
+  {
+    id: "benu-sk",
+    name: "BENU",
+    program: "BENU karta",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#007A33",
+    code: "7700100256798",
+    format: "CODE128",
+    note: "Scan at checkout for BENU pharmacy member prices."
+  },
+  {
+    id: "nay-sk",
+    name: "NAY",
+    program: "NAY Extra",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#00509E",
+    code: "6188867855784517",
+    format: "CODE128",
+    note: "Scan at checkout for NAY Extra Club member prices."
+  },
+  {
+    id: "slovnaft",
+    name: "Slovnaft",
+    program: "Slovnaft Move",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#FFD100",
+    code: "9703112214657896",
+    format: "CODE128",
+    note: "Scan at the till for Slovnaft Move rewards."
   }
 ];
