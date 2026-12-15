@@ -467,6 +467,61 @@ window.STORES = [
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
   {
+    id: "ikea-pl",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Poland",
+    emoji: "🇵🇱",
+    color: "#0058A3",
+    code: "6275980433544886640",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "ikea-sk",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#0058A3",
+    code: "6275980443132417310",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "ikea-hu",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Hungary",
+    emoji: "🇭🇺",
+    color: "#0058A3",
+    code: "6275980421174879308",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "ikea-hr",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Croatia",
+    emoji: "🇭🇷",
+    color: "#0058A3",
+    code: "6275980477533322257",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "ikea-ro",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Romania",
+    emoji: "🇷🇴",
+    color: "#0058A3",
+    code: "6275980464582382168",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
     id: "ikea-us",
     name: "IKEA",
     program: "IKEA Family",

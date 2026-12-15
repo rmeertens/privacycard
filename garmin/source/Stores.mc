@@ -419,6 +419,56 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "ikea-pl",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "PL",
+                :code    => "6275980433544886640",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
+                :id      => "ikea-sk",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "SK",
+                :code    => "6275980443132417310",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
+                :id      => "ikea-hu",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "HU",
+                :code    => "6275980421174879308",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
+                :id      => "ikea-hr",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "HR",
+                :code    => "6275980477533322257",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
+                :id      => "ikea-ro",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "RO",
+                :code    => "6275980464582382168",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-us",
                 :name    => "IKEA",
                 :program => "IKEA Family",
