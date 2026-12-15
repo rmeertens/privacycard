@@ -446,6 +446,17 @@ window.STORES = [
     note: "Scan at checkout to collect 4% shop credit and use member coupons."
   },
   {
+    id: "toolstation-nl",
+    name: "Toolstation",
+    program: "PRO-kaart",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#005DAA",
+    code: "CWW02997036",
+    format: "QR",
+    note: "Scan at checkout to collect PRO-kaart savings and member deals."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",

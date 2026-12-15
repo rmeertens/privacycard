@@ -409,6 +409,16 @@ module Stores {
                 :bars    => "110100111001001011110010001011000111011110101011110111011001110100100111001101100011101011"
             },
             {
+                :id      => "toolstation-nl",
+                :name    => "Toolstation",
+                :program => "PRO-kaart",
+                :country => "NL",
+                :code    => "CWW02997036",
+                :format  => "QR",
+                :color   => 0x005DAA,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-nl",
                 :name    => "IKEA",
                 :program => "IKEA Family",
