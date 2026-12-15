@@ -479,6 +479,17 @@ window.STORES = [
     note: "Scan at checkout to collect Hubo Club points and use member offers."
   },
   {
+    id: "intratuin",
+    name: "Intratuin",
+    program: "Intratuin Extra",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#009D4A",
+    code: "95012345678903",
+    format: "QR",
+    note: "Scan at checkout to collect Intratuin Extra points and use member vouchers."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
