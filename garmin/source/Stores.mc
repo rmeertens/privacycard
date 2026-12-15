@@ -429,6 +429,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "hubo",
+                :name    => "Hubo",
+                :program => "Hubo Club",
+                :country => "NL",
+                :code    => "2710000031116",
+                :format  => "CODE128",
+                :color   => 0xFFD200,
+                :bars    => "110100111001110110010011001000100110110011001101100110011011000110110001001001011110111011001110100100110111001100011101011"
+            },
+            {
                 :id      => "ikea-nl",
                 :name    => "IKEA",
                 :program => "IKEA Family",
