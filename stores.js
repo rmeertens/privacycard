@@ -245,6 +245,28 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at the till for M&S Sparks."
   },
+  {
+    id: "b-and-q",
+    name: "B&Q",
+    program: "B&Q Club",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#F36F21",
+    code: "6356669357327825",
+    format: "CODE128",
+    note: "Scan at checkout for B&Q Club member discounts."
+  },
+  {
+    id: "pets-at-home",
+    name: "Pets at Home",
+    program: "Pets Club",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#00833E",
+    code: "6300068421136533",
+    format: "CODE128",
+    note: "Scan at checkout for Pets Club member offers."
+  },
 
   // ─── Netherlands ──────────────────────────────────────────────────
   {
@@ -334,6 +356,104 @@ window.STORES = [
     code: "2094818260655",
     format: "CODE128",
     note: "Scan at checkout for Decathlon Membership benefits."
+  },
+  {
+    id: "ikea-nl",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#0058A3",
+    code: "6275980153791805313",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+
+  // ─── Belgium ──────────────────────────────────────────────────────
+  {
+    id: "brico",
+    name: "Brico",
+    program: "Klantenkaart",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#E30613",
+    code: "2740433348710",
+    format: "CODE128",
+    note: "Scan at checkout at Brico, BricoPlanit, and BricoCity for loyalty discounts."
+  },
+  {
+    id: "gamma-be",
+    name: "Gamma",
+    program: "GAMMAplus",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#004684",
+    code: "2617058456444",
+    format: "CODE128",
+    note: "Scan at checkout for GAMMAplus discounts in Belgium."
+  },
+  {
+    id: "ikea-be",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#0058A3",
+    code: "6275980174206936378",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+
+  // ─── Germany ──────────────────────────────────────────────────────
+  {
+    id: "ikea-de",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#0058A3",
+    code: "6275980248157427494",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+
+  // ─── France ───────────────────────────────────────────────────────
+  {
+    id: "ikea-fr",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "France",
+    emoji: "🇫🇷",
+    color: "#0058A3",
+    code: "6275980184221371444",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+
+  // ─── Spain ────────────────────────────────────────────────────────
+  {
+    id: "ikea-es",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Spain",
+    emoji: "🇪🇸",
+    color: "#0058A3",
+    code: "6275980223765091016",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+
+  // ─── Italy ────────────────────────────────────────────────────────
+  {
+    id: "ikea-it",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Italy",
+    emoji: "🇮🇹",
+    color: "#0058A3",
+    code: "6275980414965382483",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
 
   // ─── Ireland ──────────────────────────────────────────────────────
