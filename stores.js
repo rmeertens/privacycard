@@ -358,6 +358,17 @@ window.STORES = [
     note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
+    id: "gall-and-gall",
+    name: "Gall & Gall",
+    program: "Mijn Gall & Gall",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#D71920",
+    code: "2622509069975",
+    format: "CODE128",
+    note: "Scan at checkout for Mijn Gall & Gall discounts and points."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
@@ -531,6 +542,17 @@ window.STORES = [
     code: "6275980382390315636",
     format: "QR",
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "kroger",
+    name: "Kroger",
+    program: "Kroger Plus Card",
+    country: "United States",
+    emoji: "🇺🇸",
+    color: "#0056A8",
+    code: "100000841105",
+    format: "CODE128",
+    note: "Scan at checkout for Kroger member prices."
   },
   {
     id: "ikea-ca",
