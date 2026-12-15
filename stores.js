@@ -435,6 +435,17 @@ window.STORES = [
     note: "Scan at checkout to collect PrimeraPas points and use member offers."
   },
   {
+    id: "daka",
+    name: "DAKA",
+    program: "DAKA Account",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#E30613",
+    code: "8134606",
+    format: "CODE128",
+    note: "Scan at checkout to collect 4% shop credit and use member coupons."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
