@@ -279,6 +279,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at checkout for Decathlon Membership benefits."
   },
+  {
+    id: "screwfix",
+    name: "Screwfix",
+    program: "Screwfix Card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#005DAA",
+    code: "{\"uid\":\"03AECC76-DED6-4687-AFDB-74C3BB19D3C6\",\"os\":\"i\"}",
+    format: "QR",
+    note: "Show this QR at the till to load a Screwfix account."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",

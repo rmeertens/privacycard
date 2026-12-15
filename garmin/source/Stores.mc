@@ -258,6 +258,16 @@ module Stores {
                 :color   => 0x3643BA,
                 :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
             },
+            {
+                :id      => "screwfix",
+                :name    => "Screwfix",
+                :program => "Screwfix Card",
+                :country => "GB",
+                :code    => "{\"uid\":\"03AECC76-DED6-4687-AFDB-74C3BB19D3C6\",\"os\":\"i\"}",
+                :format  => "QR",
+                :color   => 0x005DAA,
+                :bars    => ""
+            },
 {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
