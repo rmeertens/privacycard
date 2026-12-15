@@ -268,6 +268,17 @@ window.STORES = [
     note: "Scan at checkout for Pets Club member offers."
   },
 
+  {
+    id: "decathlon-uk",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
@@ -470,6 +481,17 @@ window.STORES = [
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
 
+  {
+    id: "decathlon-be",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
   // ─── Germany ──────────────────────────────────────────────────────
   {
     id: "ikea-de",
@@ -483,6 +505,17 @@ window.STORES = [
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
 
+  {
+    id: "decathlon-de",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
   // ─── France ───────────────────────────────────────────────────────
   {
     id: "ikea-fr",
@@ -494,6 +527,17 @@ window.STORES = [
     code: "6275980184221371444",
     format: "QR",
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "decathlon-fr",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "France",
+    emoji: "🇫🇷",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
     id: "monoprix",
@@ -531,6 +575,17 @@ window.STORES = [
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
 
+  {
+    id: "decathlon-es",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Spain",
+    emoji: "🇪🇸",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
   // ─── Italy ────────────────────────────────────────────────────────
   {
     id: "ikea-it",
@@ -542,6 +597,17 @@ window.STORES = [
     code: "6275980414965382483",
     format: "QR",
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "decathlon-it",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Italy",
+    emoji: "🇮🇹",
+    color: "#3643BA",
+    code: "2094818260655",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
     id: "ikea-at",
