@@ -456,6 +456,17 @@ window.STORES = [
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
   {
+    id: "ikea-at",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Austria",
+    emoji: "🇦🇹",
+    color: "#0058A3",
+    code: "6275980217210766917",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
     id: "ikea-us",
     name: "IKEA",
     program: "IKEA Family",
