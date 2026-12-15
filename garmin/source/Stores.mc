@@ -49,6 +49,36 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "lidl",
+                :name    => "Lidl",
+                :program => "Lidl Plus",
+                :country => "UK",
+                :code    => "774400099349337560",
+                :format  => "QR",
+                :color   => 0x0050AA,
+                :bars    => ""
+            },
+            {
+                :id      => "waitrose",
+                :name    => "Waitrose",
+                :program => "myWaitrose",
+                :country => "UK",
+                :code    => "9210315518079511",
+                :format  => "CODE128",
+                :color   => 0x224534,
+                :bars    => "110100111001010111100011001000100110110001101110100011011001110010100110001001011110100011000100100110010100001100011101011"
+            },
+            {
+                :id      => "ikea",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "UK",
+                :code    => "6275980194671974316",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
                 :program => "Bonuskaart",

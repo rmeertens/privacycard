@@ -47,6 +47,39 @@ window.STORES = [
     format: "QR",
     note: "Scan the QR code at the till to earn Co-op Membership rewards."
   },
+  {
+    id: "lidl",
+    name: "Lidl",
+    program: "Lidl Plus",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#0050AA",
+    code: "774400099349337560",
+    format: "QR",
+    note: "Scan the QR code at the till for Lidl Plus prices."
+  },
+  {
+    id: "waitrose",
+    name: "Waitrose",
+    program: "myWaitrose",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#224534",
+    code: "9210315518079511",
+    format: "CODE128",
+    note: "Scan at the till for myWaitrose offers."
+  },
+  {
+    id: "ikea",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#0058A3",
+    code: "6275980194671974316",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
 
   // ─── Netherlands ──────────────────────────────────────────────────
   {
