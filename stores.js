@@ -621,6 +621,17 @@ window.STORES = [
     note: "Scan at checkout for Kroger member prices."
   },
   {
+    id: "walgreens-us",
+    name: "Walgreens",
+    program: "myWalgreens",
+    country: "United States",
+    emoji: "🇺🇸",
+    color: "#E31837",
+    code: "7122871960297",
+    format: "CODE128",
+    note: "Scan or enter this myWalgreens membership number at checkout for member prices."
+  },
+  {
     id: "ikea-ca",
     name: "IKEA",
     program: "IKEA Family",
