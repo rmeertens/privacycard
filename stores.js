@@ -777,5 +777,71 @@ window.STORES = [
     code: "9703112214657896",
     format: "CODE128",
     note: "Scan at the till for Slovnaft Move rewards."
+  },
+  {
+    id: "kaufland-sk",
+    name: "Kaufland",
+    program: "Kaufland Card",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#E10915",
+    code: "6002110576153096",
+    format: "CODE128",
+    note: "Scan at checkout for Kaufland Card member prices."
+  },
+  {
+    id: "dracik-sk",
+    name: "Dráčik",
+    program: "Dráčik karta",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#E31E24",
+    code: "9940109067782",
+    format: "CODE128",
+    note: "Scan at checkout for Dráčik member prices."
+  },
+  {
+    id: "gate-sk",
+    name: "Gate",
+    program: "Gate karta",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#111111",
+    code: "3332842440629",
+    format: "CODE128",
+    note: "Scan at checkout for Gate member prices."
+  },
+  {
+    id: "kraj-sk",
+    name: "Kraj",
+    program: "Kraj potraviny",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#009444",
+    code: "7770200062797",
+    format: "CODE128",
+    note: "Scan at checkout for Kraj potraviny member prices."
+  },
+  {
+    id: "terno-sk",
+    name: "Terno",
+    program: "Terno karta",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#D62828",
+    code: "7770100086435",
+    format: "CODE128",
+    note: "Scan at checkout for Terno member prices."
+  },
+  {
+    id: "plus-lekaren-sk",
+    name: "PLUS Lekáreň",
+    program: "PLUS Lekáreň karta",
+    country: "Slovakia",
+    emoji: "🇸🇰",
+    color: "#00A651",
+    code: "8800000045375",
+    format: "CODE128",
+    note: "Scan at checkout for PLUS Lekáreň member prices."
   }
 ];
