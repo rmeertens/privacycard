@@ -439,6 +439,16 @@ module Stores {
                 :bars    => "110100111001110110010011001000100110110011001101100110011011000110110001001001011110111011001110100100110111001100011101011"
             },
             {
+                :id      => "intratuin",
+                :name    => "Intratuin",
+                :program => "Intratuin Extra",
+                :country => "NL",
+                :code    => "95012345678903",
+                :format  => "QR",
+                :color   => 0x009D4A,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-nl",
                 :name    => "IKEA",
                 :program => "IKEA Family",
