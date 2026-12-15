@@ -455,6 +455,39 @@ window.STORES = [
     format: "QR",
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
+  {
+    id: "ikea-us",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "United States",
+    emoji: "🇺🇸",
+    color: "#0058A3",
+    code: "6275980382390315636",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "ikea-ca",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Canada",
+    emoji: "🇨🇦",
+    color: "#0058A3",
+    code: "6275980397669039923",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
+  {
+    id: "ikea-ie",
+    name: "IKEA",
+    program: "IKEA Family",
+    country: "Ireland",
+    emoji: "🇮🇪",
+    color: "#0058A3",
+    code: "6275980453559419970",
+    format: "QR",
+    note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
+  },
 
   // ─── Ireland ──────────────────────────────────────────────────────
   {

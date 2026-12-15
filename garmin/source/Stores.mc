@@ -409,6 +409,36 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "ikea-us",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "US",
+                :code    => "6275980382390315636",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
+                :id      => "ikea-ca",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "CA",
+                :code    => "6275980397669039923",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
+                :id      => "ikea-ie",
+                :name    => "IKEA",
+                :program => "IKEA Family",
+                :country => "IE",
+                :code    => "6275980453559419970",
+                :format  => "QR",
+                :color   => 0x0058A3,
+                :bars    => ""
+            },
+            {
                 :id      => "dunnes-stores",
                 :name    => "Dunnes Stores",
                 :program => "VALUEclub",
