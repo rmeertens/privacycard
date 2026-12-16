@@ -324,6 +324,17 @@ window.STORES = [
     note: "Scan at checkout to collect Plus stamps and earn credit."
   },
   {
+    id: "nandos",
+    name: "Nando’s",
+    program: "Nando’s Card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#E4002B",
+    code: "18329830653385",
+    format: "QR",
+    note: "Scan at checkout to collect Chillies and redeem Nando’s rewards."
+  },
+  {
     id: "screwfix",
     name: "Screwfix",
     program: "Screwfix Card",
