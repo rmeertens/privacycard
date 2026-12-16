@@ -280,6 +280,28 @@ window.STORES = [
     note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
+    id: "hobbycraft",
+    name: "Hobbycraft",
+    program: "Hobbycraft Club",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#E5007E",
+    code: "621000071381312",
+    format: "CODE128",
+    note: "Scan at checkout to collect Club points and member offers."
+  },
+  {
+    id: "petplace",
+    name: "Petplace",
+    program: "Petplace loyalty card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#F39200",
+    code: "40016115",
+    format: "CODE128",
+    note: "Scan at checkout to collect loyalty points and member offers."
+  },
+  {
     id: "screwfix",
     name: "Screwfix",
     program: "Screwfix Card",
@@ -488,6 +510,28 @@ window.STORES = [
     code: "95012345678903",
     format: "QR",
     note: "Scan at checkout to collect Intratuin Extra points and use member vouchers."
+  },
+  {
+    id: "hema",
+    name: "HEMA",
+    program: "HEMA pas",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#E30613",
+    code: "CUSTOMER_V2|a40e41ba-94e6-4b38-b375-81e19cabe312|211362738|de|true|",
+    format: "QR",
+    note: "Scan at checkout to collect HEMA points and activate member coupons."
+  },
+  {
+    id: "scapino",
+    name: "Scapino",
+    program: "Scapino Extra's",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#E2001A",
+    code: "7220240168",
+    format: "QR",
+    note: "Scan at checkout to collect Scapino Extra’s savings and member benefits."
   },
   {
     id: "ikea-nl",
