@@ -36,7 +36,11 @@ final class PrivacyCardTests: XCTestCase {
             #if targetEnvironment(simulator)
             request.revision = VNDetectBarcodesRequestRevision1 // the ML revisions need real hardware
             #endif
-            request.symbologies = store.isQR ? [.qr] : [.code128]
+            switch store.format {
+            case .qr: request.symbologies = [.qr]
+            case .ean13: request.symbologies = [.ean13]
+            case .code128: request.symbologies = [.code128]
+            }
             try VNImageRequestHandler(cgImage: big).perform([request])
             let payloads = (request.results ?? []).compactMap(\.payloadStringValue)
             XCTAssertTrue(payloads.contains(store.code), "\(store.id): decoded \(payloads)")

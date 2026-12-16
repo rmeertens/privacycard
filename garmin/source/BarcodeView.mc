@@ -33,7 +33,7 @@ class BarcodeView extends WatchUi.View {
         dc.clear();
 
         var format = mStore[:format];
-        if (format.equals("CODE128")) {
+        if (format.equals("CODE128") || format.equals("EAN13")) {
             drawCode128(dc, w, h);
         } else {
             drawUnsupported(dc, w, h);

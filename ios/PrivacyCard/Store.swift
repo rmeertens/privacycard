@@ -5,6 +5,7 @@ import JavaScriptCore
 struct Store: Identifiable, Hashable, Decodable {
     enum Format: String, Decodable {
         case code128 = "CODE128"
+        case ean13 = "EAN13"
         case qr = "QR"
     }
 

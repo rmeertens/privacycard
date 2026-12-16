@@ -2,12 +2,15 @@ import CoreImage
 import CoreImage.CIFilterBuiltins
 import UIKit
 
-/// Renders barcodes on-device with Core Image. No network, no third-party code.
+/// Renders barcodes on-device. No network, no third-party code.
 enum BarcodeRenderer {
     private static let context = CIContext()
 
     /// Returns a crisp black-on-white image, or nil if the code can't be encoded.
     static func image(for store: Store) -> UIImage? {
+        if store.format == .ean13 {
+            return ean13Image(store.code)
+        }
         guard let data = store.code.data(using: .ascii) else { return nil }
         let output: CIImage?
         switch store.format {
@@ -17,6 +20,8 @@ enum BarcodeRenderer {
             f.quietSpace = 10
             f.barcodeHeight = 60
             output = f.outputImage
+        case .ean13:
+            return nil
         case .qr:
             let f = CIFilter.qrCodeGenerator()
             f.message = data
@@ -30,5 +35,48 @@ enum BarcodeRenderer {
         guard let ci = output, !ci.extent.isEmpty,
               let cg = context.createCGImage(ci, from: ci.extent) else { return nil }
         return UIImage(cgImage: cg)
+    }
+
+    private static func ean13Image(_ code: String) -> UIImage? {
+        guard let bits = ean13Bits(code) else { return nil }
+        let quiet = 10
+        let scale = 4
+        let width = CGFloat((bits.count + quiet * 2) * scale)
+        let size = CGSize(width: width, height: 240)
+        return UIGraphicsImageRenderer(size: size).image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            UIColor.black.setFill()
+            for (index, bit) in bits.enumerated() where bit == "1" {
+                context.fill(CGRect(x: CGFloat((index + quiet) * scale), y: 0, width: CGFloat(scale), height: size.height))
+            }
+        }
+    }
+
+    private static func ean13Bits(_ code: String) -> [Character]? {
+        guard code.count == 13, code.allSatisfy { $0.isNumber } else { return nil }
+        let digits = code.compactMap { Int(String($0)) }
+        guard digits.count == 13 else { return nil }
+        let check = (10 - (digits[0] + digits[2] + digits[4] + digits[6] + digits[8] + digits[10]
+            + 3 * (digits[1] + digits[3] + digits[5] + digits[7] + digits[9] + digits[11])) % 10) % 10
+        guard check == digits[12] else { return nil }
+
+        let leftOdd = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"]
+        let leftEven = ["0100111", "0110011", "0011011", "0100001", "0011101", "0111001", "0000101", "0010001", "0001001", "0010111"]
+        let right = ["1110010", "1100110", "1101100", "1000010", "1011100", "1001110", "1010000", "1000100", "1001000", "1110100"]
+        let parity = ["111111", "110100", "110010", "110001", "101100", "100110", "100011", "101010", "101001", "100101"]
+
+        var out = "101"
+        for pos in 1...6 {
+            let parityPattern = Array(parity[digits[0]])
+            let table = parityPattern[pos - 1] == "1" ? leftOdd : leftEven
+            out += table[digits[pos]]
+        }
+        out += "01010"
+        for pos in 7...12 {
+            out += right[digits[pos]]
+        }
+        out += "101"
+        return Array(out)
     }
 }
