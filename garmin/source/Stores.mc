@@ -259,6 +259,26 @@ module Stores {
                 :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
             },
             {
+                :id      => "hobbycraft",
+                :name    => "Hobbycraft",
+                :program => "Hobbycraft Club",
+                :country => "GB",
+                :code    => "621000071381312",
+                :format  => "CODE128",
+                :color   => 0xE5007E,
+                :bars    => "11010011100111100010101100100010011011001100100110001001001101110010010111100110110001101011110111011001110010111101101101100011101011"
+            },
+            {
+                :id      => "petplace",
+                :name    => "Petplace",
+                :program => "Petplace loyalty card",
+                :country => "GB",
+                :code    => "40016115",
+                :format  => "CODE128",
+                :color   => 0xF39200,
+                :bars    => "1101001110011000101000110011011001100100001010111001100100101111001100011101011"
+            },
+            {
                 :id      => "screwfix",
                 :name    => "Screwfix",
                 :program => "Screwfix Card",
@@ -446,6 +466,26 @@ module Stores {
                 :code    => "95012345678903",
                 :format  => "QR",
                 :color   => 0x009D4A,
+                :bars    => ""
+            },
+            {
+                :id      => "hema",
+                :name    => "HEMA",
+                :program => "HEMA pas",
+                :country => "NL",
+                :code    => "CUSTOMER_V2|a40e41ba-94e6-4b38-b375-81e19cabe312|211362738|de|true|",
+                :format  => "QR",
+                :color   => 0xE30613,
+                :bars    => ""
+            },
+            {
+                :id      => "scapino",
+                :name    => "Scapino",
+                :program => "Scapino Extra's",
+                :country => "NL",
+                :code    => "7220240168",
+                :format  => "QR",
+                :color   => 0xE2001A,
                 :bars    => ""
             },
             {
