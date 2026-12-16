@@ -419,16 +419,6 @@ module Stores {
                 :bars    => ""
             },
             {
-                :id      => "waterstones",
-                :name    => "Waterstones",
-                :program => "Waterstones Plus",
-                :country => "GB",
-                :code    => "7826157719542043",
-                :format  => "CODE128",
-                :color   => 0x6DBE45,
-                :bars    => "110100111001100001010011100100110101110011001111011101011001011100111010110001100100111010110001110110100011101100011101011"
-            },
-{
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
                 :program => "Bonuskaart",
