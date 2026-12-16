@@ -279,6 +279,36 @@ module Stores {
                 :bars    => "1101001110011000101000110011011001100100001010111001100100101111001100011101011"
             },
             {
+                :id      => "hollybush",
+                :name    => "Hollybush",
+                :program => "Hollybush loyalty card",
+                :country => "GB",
+                :code    => "V9KERA4B",
+                :format  => "CODE128",
+                :color   => 0x5B2C6F,
+                :bars    => "110100100001110101100011100101100101100011101000110100011000101110101000110001100100111010001011000100110010001100011101011"
+            },
+            {
+                :id      => "polhill",
+                :name    => "Polhill",
+                :program => "Polhill customer card",
+                :country => "GB",
+                :code    => "VCMATW37",
+                :format  => "CODE128",
+                :color   => 0x8CC63F,
+                :bars    => "110100100001110101100010001000110101110110001010001100011011100010111010001101100101110011101101110101001100001100011101011"
+            },
+            {
+                :id      => "camden-garden",
+                :name    => "Camden Garden Centre",
+                :program => "Reward Card",
+                :country => "GB",
+                :code    => "VTBC9BCE",
+                :format  => "CODE128",
+                :color   => 0x4B8B3B,
+                :bars    => "110100100001110101100011011100010100010110001000100011011100101100100010110001000100011010001101000100010001101100011101011"
+            },
+            {
                 :id      => "costa",
                 :name    => "Costa Coffee",
                 :program => "Costa Club",
@@ -608,7 +638,7 @@ module Stores {
                 :color   => 0x3643BA,
                 :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
             },
-{
+            {
                 :id      => "lidl-de",
                 :name    => "Lidl",
                 :program => "Lidl Plus",
