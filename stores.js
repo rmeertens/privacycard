@@ -313,6 +313,17 @@ window.STORES = [
     note: "Scan at the till to collect beans and redeem Costa Club rewards."
   },
   {
+    id: "waterstones",
+    name: "Waterstones",
+    program: "Waterstones Plus",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#7AB929",
+    code: "9826157710500227",
+    format: "QR",
+    note: "Scan at checkout to collect Plus stamps and earn credit."
+  },
+  {
     id: "screwfix",
     name: "Screwfix",
     program: "Screwfix Card",
@@ -543,6 +554,17 @@ window.STORES = [
     code: "7220240168",
     format: "QR",
     note: "Scan at checkout to collect Scapino Extra’s savings and member benefits."
+  },
+  {
+    id: "hornbach",
+    name: "Hornbach",
+    program: "Hornbach klantenkaart",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#FF6600",
+    code: "9HB2010079264",
+    format: "QR",
+    note: "Scan in store to use your Hornbach customer card and digital receipts."
   },
   {
     id: "ikea-nl",

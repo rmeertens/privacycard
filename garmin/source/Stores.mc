@@ -289,6 +289,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "waterstones",
+                :name    => "Waterstones",
+                :program => "Waterstones Plus",
+                :country => "GB",
+                :code    => "9826157710500227",
+                :format  => "QR",
+                :color   => 0x7AB929,
+                :bars    => ""
+            },
+            {
                 :id      => "screwfix",
                 :name    => "Screwfix",
                 :program => "Screwfix Card",
@@ -496,6 +506,16 @@ module Stores {
                 :code    => "7220240168",
                 :format  => "QR",
                 :color   => 0xE2001A,
+                :bars    => ""
+            },
+            {
+                :id      => "hornbach",
+                :name    => "Hornbach",
+                :program => "Hornbach klantenkaart",
+                :country => "NL",
+                :code    => "9HB2010079264",
+                :format  => "QR",
+                :color   => 0xFF6600,
                 :bars    => ""
             },
             {
