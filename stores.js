@@ -302,6 +302,39 @@ window.STORES = [
     note: "Scan at checkout to collect loyalty points and member offers."
   },
   {
+    id: "hollybush",
+    name: "Hollybush",
+    program: "Hollybush loyalty card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#5B2C6F",
+    code: "V9KERA4B",
+    format: "CODE128",
+    note: "Scan your Hollybush card at the till or enter the card number manually for loyalty benefits."
+  },
+  {
+    id: "polhill",
+    name: "Polhill",
+    program: "Polhill customer card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#8CC63F",
+    code: "VCMATW37",
+    format: "CODE128",
+    note: "Scan your Polhill customer card in store or online for exclusive offers and benefits."
+  },
+  {
+    id: "camden-garden",
+    name: "Camden Garden Centre",
+    program: "Reward Card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#4B8B3B",
+    code: "VTBC9BCE",
+    format: "CODE128",
+    note: "Scan your Camden Garden Centre Reward Card every time you shop."
+  },
+  {
     id: "costa",
     name: "Costa Coffee",
     program: "Costa Club",
