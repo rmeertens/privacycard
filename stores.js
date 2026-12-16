@@ -787,6 +787,17 @@ window.STORES = [
     note: "Scan the QR code at checkout to collect PLUSpunten and digital stamps."
   },
   {
+    id: "mediamarkt-nl",
+    name: "MediaMarkt",
+    program: "myMediaMarkt",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#DF0000",
+    code: "9813100949706617",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect myMediaMarkt points."
+  },
+  {
     id: "hoogvliet",
     name: "Hoogvliet",
     program: "Hoogvliet klantenkaart",
