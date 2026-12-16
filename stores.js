@@ -433,6 +433,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan your NDULGE card at the till to earn and redeem rewards."
   },
+  {
+    id: "booths",
+    name: "Booths",
+    program: "Booths Card",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#20265B",
+    code: "6195428",
+    format: "CODE128",
+    note: "Scan at checkout for Booths Card prices, or give the 7-digit card number to a colleague."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
