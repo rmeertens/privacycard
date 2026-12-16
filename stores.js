@@ -389,6 +389,17 @@ window.STORES = [
     format: "QR",
     note: "Show this QR at the till to load a Screwfix account."
   },
+  {
+    id: "matalan",
+    name: "Matalan",
+    program: "Matalan Me Rewards",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#D22630",
+    code: "6289392000032",
+    format: "CODE128",
+    note: "Scan your Matalan Me Rewards card at checkout to access member offers and rewards."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",

@@ -358,6 +358,16 @@ module Stores {
                 :color   => 0x005DAA,
                 :bars    => ""
             },
+            {
+                :id      => "matalan",
+                :name    => "Matalan",
+                :program => "Matalan Me Rewards",
+                :country => "GB",
+                :code    => "6289392000032",
+                :format  => "CODE128",
+                :color   => 0xD22630,
+                :bars    => "110100111001111000101011011011110110100010001100100111011011001100100100110001011110111011001110010100101100001100011101011"
+            },
 {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
