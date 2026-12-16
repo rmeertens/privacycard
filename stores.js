@@ -335,6 +335,17 @@ window.STORES = [
     note: "Scan your Camden Garden Centre Reward Card every time you shop."
   },
   {
+    id: "ryman",
+    name: "Ryman",
+    program: "Ryman Rewards",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#E30613",
+    code: "RR-1845854",
+    format: "CODE128",
+    note: "Scan your Ryman Rewards card in store to collect reward points and use member benefits."
+  },
+  {
     id: "costa",
     name: "Costa Coffee",
     program: "Costa Club",
