@@ -46,6 +46,30 @@
       return /^\d+$/.test(s) ? s.replace(/(.{4})(?=.)/g, '$1 ') : s;
     },
 
+    favorites() {
+      try {
+        const value = JSON.parse(localStorage.getItem('privacycard:favorites') || '[]');
+        return Array.isArray(value) ? value.filter(x => typeof x === 'string') : [];
+      } catch (err) {
+        return [];
+      }
+    },
+
+    isFavorite(id) {
+      return this.favorites().includes(id);
+    },
+
+    toggleFavorite(id) {
+      const favorites = this.favorites();
+      const next = favorites.includes(id)
+        ? favorites.filter(x => x !== id)
+        : favorites.concat(id);
+      try {
+        localStorage.setItem('privacycard:favorites', JSON.stringify(next));
+      } catch (err) {}
+      return next.includes(id);
+    },
+
     escape(s) {
       return String(s).replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'

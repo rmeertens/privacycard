@@ -81,6 +81,7 @@
         <div class="actions">
           <button class="btn primary" id="fullscreen">Show full screen</button>
           <button class="btn" id="copy">Copy number</button>
+          <button class="btn" id="favorite" aria-pressed="false">☆ Favorite</button>
         </div>
         <dl class="card-notes">
           <dt>Note</dt><dd>${esc(store.note)}</dd>
@@ -113,6 +114,18 @@
         document.getElementById('barcode').outerHTML =
           '<p class="empty">Could not draw the ' + codeWord + ': ' + esc(err.message) + '</p>';
       }
+
+      const favoriteButton = document.getElementById('favorite');
+      function updateFavoriteButton() {
+        const active = PC.isFavorite(store.id);
+        favoriteButton.textContent = active ? '★ Favorited' : '☆ Favorite';
+        favoriteButton.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      updateFavoriteButton();
+      favoriteButton.addEventListener('click', () => {
+        PC.toggleFavorite(store.id);
+        updateFavoriteButton();
+      });
 
       document.getElementById('copy').addEventListener('click', () => {
         navigator.clipboard.writeText(store.code).then(() => {
