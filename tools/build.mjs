@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
@@ -46,12 +47,81 @@ function placeName(s) {
     .map(c => (/^(Netherlands|United )/.test(c) ? 'the ' + c : c)).join(' and ');
 }
 
+// The images are black on white, so an 8-bit greyscale PNG is a tenth of the size of RGBA.
 function png(svg, width) {
-  return new Resvg(svg, {
+  const img = new Resvg(svg, {
     background: '#ffffff',
     fitTo: { mode: 'width', value: width },
     font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'IBM Plex Mono' }
-  }).render().asPng();
+  }).render();
+  const { width: w, height: h, pixels } = img;
+  const grey = pixels.every((v, i) => i % 4 === 3 || v === pixels[i - (i % 4)]);
+  if (!grey) return img.asPng();
+  const raw = Buffer.alloc((w + 1) * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) raw[y * (w + 1) + 1 + x] = pixels[(y * w + x) * 4];
+  }
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const out = Buffer.alloc(body.length + 8);
+    out.writeUInt32BE(data.length, 0);
+    body.copy(out, 4);
+    out.writeUInt32BE(zlib.crc32(body), body.length + 4);
+    return out;
+  };
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(w, 0);
+  head.writeUInt32BE(h, 4);
+  head[8] = 8; // bit depth, colour type 0 (greyscale)
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', head),
+    chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0))
+  ]);
+}
+
+// Bar pattern as one compact SVG path, one unit per module.
+function runs(bits, y) {
+  let d = '';
+  for (let i = 0; i < bits.length; i++) {
+    if (bits[i] !== '1') continue;
+    let j = i;
+    while (bits[j + 1] === '1') j++;
+    d += `M${i} ${y}h${j - i + 1}v1H${i}z`;
+    i = j;
+  }
+  return d;
+}
+
+function barcodeBits(s) {
+  const target = {};
+  JsBarcode(target, s.code, { format: s.format || 'CODE128', flat: true });
+  return target.encodings.map(e => e.data).join('');
+}
+
+function qrRows(s) {
+  const qr = qrcode(0, 'M');
+  qr.addData(s.code);
+  qr.make();
+  const n = qr.getModuleCount();
+  const rows = [];
+  for (let r = 0; r < n; r++) {
+    let row = '';
+    for (let c = 0; c < n; c++) row += qr.isDark(r, c) ? '1' : '0';
+    rows.push(row);
+  }
+  return rows;
+}
+
+// Small inline code for a home page tile.
+function tileSvg(s) {
+  if (isQR(s)) {
+    const rows = qrRows(s);
+    return `<svg viewBox="0 0 ${rows.length} ${rows.length}" aria-hidden="true"><path fill="#1a1813" d="${rows.map(runs).join('')}"/></svg>`;
+  }
+  const bits = barcodeBits(s);
+  return `<svg viewBox="0 0 ${bits.length} 1" preserveAspectRatio="none" aria-hidden="true"><path fill="#1a1813" d="${runs(bits, 0)}"/></svg>`;
 }
 
 function rects(bits, x0, y0, unit, h) {
@@ -74,22 +144,12 @@ function codeSvg(s) {
   let bodyW, bodyH, body;
   const pad = 60;
   if (isQR(s)) {
-    const qr = qrcode(0, 'M');
-    qr.addData(s.code);
-    qr.make();
-    const n = qr.getModuleCount();
+    const rows = qrRows(s);
     const unit = 16;
-    bodyW = bodyH = n * unit;
-    body = '';
-    for (let r = 0; r < n; r++) {
-      let row = '';
-      for (let c = 0; c < n; c++) row += qr.isDark(r, c) ? '1' : '0';
-      body += rects(row, pad, pad + r * unit, unit, unit);
-    }
+    bodyW = bodyH = rows.length * unit;
+    body = rows.map((row, r) => rects(row, pad, pad + r * unit, unit, unit)).join('');
   } else {
-    const target = {};
-    JsBarcode(target, s.code, { format: s.format || 'CODE128', flat: true });
-    const bits = target.encodings.map(e => e.data).join('');
+    const bits = barcodeBits(s);
     const unit = 6;
     bodyW = bits.length * unit;
     bodyH = 300;
@@ -315,7 +375,7 @@ ${related.map(o => `          <li><a href="${o.url}">${esc(fullName(o.s))}</a></
 cards.forEach((c, i) => write(`cards/${c.s.id}/index.html`, cardPage(c, i)));
 
 // ─── Home page ────────────────────────────────────────────────────
-// Same markup site.js draws, so crawlers and no-JS visitors get the full list.
+// The whole list is static HTML: nothing to download or draw before it shows.
 {
   const groups = new Map();
   for (const c of cards) {
@@ -332,7 +392,7 @@ cards.forEach((c, i) => write(`cards/${c.s.id}/index.html`, cardPage(c, i)));
           <span>${list.length} ${list.length === 1 ? 'card' : 'cards'}</span>
         </div>
         <div class="grid">
-${list.map(c => `          <div class="store-card-wrap"><a class="store-card${PC.isLight(c.s.color) ? ' light' : ''}" href="${c.url}" style="--brand:${esc(c.s.color)}" title="${esc(c.title)}"><div class="top"><div><div class="store-name">${esc(c.s.name)}</div><div class="store-program">${esc(c.s.program)}</div></div><span class="cc" title="${esc(c.s.country)}">${PC.countryCode(c.s)}</span></div><div class="strip${isQR(c.s) ? ' qr' : ''}"><span class="num">${PC.groupDigits(esc(c.s.code))}</span></div></a></div>`).join('\n')}
+${list.map(c => `          <div class="store-card-wrap" data-id="${esc(c.s.id)}" data-search="${esc(`${c.s.name} ${c.s.program} ${c.s.country}`.toLowerCase())}"><a class="store-card${PC.isLight(c.s.color) ? ' light' : ''}" href="${c.url}" style="--brand:${esc(c.s.color)}" title="${esc(c.title)}"><div class="top"><div><div class="store-name">${esc(c.s.name)}</div><div class="store-program">${esc(c.s.program)}</div></div><span class="cc" title="${esc(c.s.country)}">${PC.countryCode(c.s)}</span></div><div class="strip${isQR(c.s) ? ' qr' : ''}">${tileSvg(c.s)}<span class="num">${PC.groupDigits(esc(c.s.code))}</span></div></a><button type="button" class="favorite-toggle" aria-pressed="false" aria-label="Favorite ${esc(c.s.name)}" title="Favorite this card">☆</button></div>`).join('\n')}
         </div>
       </section>`;
   }
