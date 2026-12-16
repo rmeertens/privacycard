@@ -444,6 +444,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at checkout for Booths Card prices, or give the 7-digit card number to a colleague."
   },
+  {
+    id: "pret",
+    name: "Pret A Manger",
+    program: "Pret Perks",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#9E1B32",
+    code: "PR65Z5VZ2S5Q",
+    format: "QR",
+    note: "Scan at the till to collect Pret Perks stars and use Club Pret benefits."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
