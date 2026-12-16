@@ -351,8 +351,8 @@ h2 { font-size: 1.6rem; }
   padding: 26px 16px 18px;
   text-align: center;
 }
-.barcode-stage svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-.barcode-stage.qr svg { width: 230px; max-width: 80%; }
+.barcode-stage img { max-width: 100%; height: auto; display: block; margin: 0 auto; cursor: zoom-in; }
+.barcode-stage.qr img { width: 280px; max-width: 80%; }
 
 .code-text {
   display: block;
@@ -402,7 +402,12 @@ h2 { font-size: 1.6rem; }
   color: var(--muted);
   padding-top: 3px;
 }
-.card-notes dd { margin: 0; }
+.card-notes dd { margin: 0; overflow-wrap: anywhere; }
+
+.card-more { max-width: 620px; margin-top: 44px; padding-top: 6px; border-top: 1px dashed var(--rule); }
+.card-more h2 { margin: 26px 0 8px; font-size: 1.25rem; }
+.card-more p { color: var(--ink-2); margin: 0; }
+.related { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2); }
 
 /* ─── Prose (about) ────────────────────────────────────────────── */
 .prose-head { padding: 56px 0 8px; }
@@ -441,7 +446,7 @@ footer {
   padding: 24px;
   cursor: pointer;
 }
-.scan-overlay svg { max-width: 96vw; max-height: 60vh; height: auto; }
+.scan-overlay img { max-width: 96vw; max-height: 70vh; width: auto; height: auto; }
 .scan-overlay .scan-hint {
   position: absolute;
   bottom: 20px;
@@ -451,7 +456,7 @@ footer {
   font-family: var(--mono);
   font-size: 0.8rem;
 }
-.scan-overlay.rotated svg {
+.scan-overlay.rotated img {
   transform: rotate(90deg);
   max-width: 60vh;
   max-height: 96vw;

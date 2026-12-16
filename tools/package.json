@@ -1,0 +1,13 @@
+{
+  "name": "privacycard-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "jsbarcode": "3.11.6",
+    "qrcode-generator": "1.4.4"
+  }
+}

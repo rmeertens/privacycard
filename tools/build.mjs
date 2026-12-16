@@ -1,0 +1,381 @@
+// Generates the crawlable parts of the site from stores.js:
+//   images/<name>-barcode.png   one real image per card (Google Images)
+//   cards/<id>/index.html       one static page per card
+//   index.html                  static card list between the cards:start/end markers
+//   sitemap.xml                 pages + image entries
+// Run `npm install && npm run build` in tools/ after editing stores.js.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
+
+const require = createRequire(import.meta.url);
+const JsBarcode = require('jsbarcode');
+const qrcode = require('qrcode-generator');
+
+const TOOLS = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.dirname(TOOLS);
+const SITE = 'https://privacycard.meertens.dev';
+const FONT = path.join(TOOLS, 'fonts', 'IBMPlexMono-Regular.ttf');
+
+// stores.js and site.js are browser scripts; run them against a stub window.
+const sandbox = { window: {}, document: { getElementById: () => null }, localStorage: null };
+vm.createContext(sandbox);
+for (const f of ['stores.js', 'site.js']) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), sandbox, { filename: f });
+}
+const STORES = sandbox.window.STORES;
+const PC = sandbox.window.PC;
+const esc = PC.escape;
+
+const isQR = s => (s.format || '').toUpperCase() === 'QR';
+const codeWord = s => (isQR(s) ? 'QR code' : 'barcode');
+const slug = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// "Tesco Clubcard", but "Air Miles" rather than "Air Miles Air Miles".
+function fullName(s) {
+  return s.program.toLowerCase().includes(s.name.toLowerCase()) ? s.program : `${s.name} ${s.program}`;
+}
+
+// "the Netherlands and Belgium"
+function placeName(s) {
+  return s.country.split('/').map(c => c.trim())
+    .map(c => (/^(Netherlands|United )/.test(c) ? 'the ' + c : c)).join(' and ');
+}
+
+function png(svg, width) {
+  return new Resvg(svg, {
+    background: '#ffffff',
+    fitTo: { mode: 'width', value: width },
+    font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'IBM Plex Mono' }
+  }).render().asPng();
+}
+
+function rects(bits, x0, y0, unit, h) {
+  let out = '';
+  for (let i = 0; i < bits.length; i++) {
+    if (bits[i] !== '1') continue;
+    let j = i;
+    while (bits[j + 1] === '1') j++;
+    out += `<rect x="${x0 + i * unit}" y="${y0}" width="${(j - i + 1) * unit}" height="${h}"/>`;
+    i = j;
+  }
+  return out;
+}
+
+// White image with the code and, when it is short enough to type, the number below it.
+function codeSvg(s) {
+  const label = PC.groupDigits(s.code);
+  const fontSize = 40;
+  const labelWidth = label.length * fontSize * 0.6;
+  let bodyW, bodyH, body;
+  const pad = 60;
+  if (isQR(s)) {
+    const qr = qrcode(0, 'M');
+    qr.addData(s.code);
+    qr.make();
+    const n = qr.getModuleCount();
+    const unit = 16;
+    bodyW = bodyH = n * unit;
+    body = '';
+    for (let r = 0; r < n; r++) {
+      let row = '';
+      for (let c = 0; c < n; c++) row += qr.isDark(r, c) ? '1' : '0';
+      body += rects(row, pad, pad + r * unit, unit, unit);
+    }
+  } else {
+    const target = {};
+    JsBarcode(target, s.code, { format: s.format || 'CODE128', flat: true });
+    const bits = target.encodings.map(e => e.data).join('');
+    const unit = 6;
+    bodyW = bits.length * unit;
+    bodyH = 300;
+    body = rects(bits, pad, pad, unit, bodyH);
+  }
+  const showLabel = labelWidth <= bodyW + pad;
+  const w = bodyW + pad * 2;
+  const h = bodyH + pad * 2 + (showLabel ? fontSize + 24 : 0);
+  const text = showLabel
+    ? `<text x="${w / 2}" y="${pad + bodyH + 24 + fontSize * 0.8}" font-family="IBM Plex Mono" font-size="${fontSize}" text-anchor="middle">${esc(label)}</text>`
+    : '';
+  return {
+    width: w,
+    height: h,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${body}${text}</g></svg>`
+  };
+}
+
+function write(rel, data) {
+  const file = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, data);
+}
+
+const HEAD_COMMON = `  <meta name="theme-color" content="#f2eee5" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f2eee5'/%3E%3Cpath d='M6 8h2v16H6zm4 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h2v16h-2zm4 0h1v16h-1z' fill='%231a1813'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXWYNZC7YH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXWYNZC7YH');
+  </script>`;
+
+const jsonLd = obj => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+
+// ─── Images ───────────────────────────────────────────────────────
+fs.rmSync(path.join(ROOT, 'images'), { recursive: true, force: true });
+fs.rmSync(path.join(ROOT, 'cards'), { recursive: true, force: true });
+
+const used = new Set();
+const cards = STORES.map(s => {
+  let base = `${slug(fullName(s))}-${slug(codeWord(s))}`;
+  if (used.has(base)) base = `${slug(fullName(s))}-${slug(PC.primaryCountry(s))}-${slug(codeWord(s))}`;
+  if (used.has(base)) base = `${s.id}-${slug(codeWord(s))}`;
+  if (used.has(base)) throw new Error(`Duplicate image name for ${s.id}`);
+  used.add(base);
+  const img = codeSvg(s);
+  const file = `images/${base}.png`;
+  write(file, png(img.svg, img.width));
+  const title = `${fullName(s)} ${codeWord(s)}`;
+  return {
+    s,
+    title,
+    url: `/cards/${s.id}/`,
+    image: `/${file}`,
+    width: img.width,
+    height: img.height,
+    alt: `${title} to scan at the till in ${placeName(s)}`
+  };
+});
+
+// Share image for the home page, about and privacy.
+{
+  const bits = (() => { const t = {}; JsBarcode(t, 'PRIVACYCARD', { format: 'CODE128' }); return t.encodings[0].data; })();
+  const unit = 5;
+  const bw = bits.length * unit;
+  write('images/privacycard.png', png(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f2eee5"/>` +
+    `<rect x="${600 - bw / 2 - 50}" y="90" width="${bw + 100}" height="300" rx="16" fill="#fff"/>` +
+    `<g fill="#1a1813">${rects(bits, 600 - bw / 2, 130, unit, 220)}` +
+    `<text x="600" y="490" font-family="IBM Plex Mono" font-size="72" text-anchor="middle">PrivacyCard</text>` +
+    `<text x="600" y="550" font-family="IBM Plex Mono" font-size="30" text-anchor="middle">Member prices. No membership.</text></g></svg>`, 1200));
+}
+
+// ─── Card pages ───────────────────────────────────────────────────
+function cardPage(c, i) {
+  const s = c.s;
+  const word = codeWord(s);
+  const qr = isQR(s);
+  const where = placeName(s);
+  const pageTitle = `${c.title} — scan without signing up | PrivacyCard`;
+  const desc = `Free ${c.title} for ${where}. Show it at the till to get ${s.program} member prices without registering. Works full screen on your phone.`;
+  const abs = SITE + c.url;
+  const absImg = SITE + c.image;
+
+  const country = PC.primaryCountry(s);
+  const pool = cards.filter(o => o !== c && PC.primaryCountry(o.s) === country);
+  const from = pool.findIndex(o => cards.indexOf(o) > i);
+  const related = (from < 0 ? pool : pool.slice(from).concat(pool.slice(0, from))).slice(0, 12);
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': abs,
+        url: abs,
+        name: c.title,
+        description: desc,
+        inLanguage: 'en',
+        isPartOf: { '@type': 'WebSite', name: 'PrivacyCard', url: SITE + '/' },
+        primaryImageOfPage: { '@id': absImg }
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': absImg,
+        contentUrl: absImg,
+        url: absImg,
+        name: c.title,
+        caption: c.alt,
+        width: c.width,
+        height: c.height,
+        encodingFormat: 'image/png',
+        creator: { '@type': 'Person', name: 'Roland Meertens', url: 'https://meertens.dev' }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Loyalty card barcodes', item: SITE + '/' },
+          { '@type': 'ListItem', position: 2, name: c.title, item: abs }
+        ]
+      }
+    ]
+  };
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(desc)}" />
+  <link rel="canonical" href="${abs}" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:site_name" content="PrivacyCard" />
+  <meta property="og:title" content="${esc(c.title)}" />
+  <meta property="og:description" content="${esc(desc)}" />
+  <meta property="og:url" content="${abs}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="${absImg}" />
+  <meta property="og:image:width" content="${c.width}" />
+  <meta property="og:image:height" content="${c.height}" />
+  <meta property="og:image:alt" content="${esc(c.alt)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="${c.image}" />
+${HEAD_COMMON}
+  ${jsonLd(ld)}
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="PrivacyCard home">
+        <svg viewBox="0 0 26 18" aria-hidden="true"><path d="M0 0h2v18H0zm4 0h1v18H4zm3 0h3v18H7zm5 0h1v18h-1zm3 0h2v18h-2zm4 0h1v18h-1zm3 0h1v18h-1zm2 0h2v18h-2z" fill="currentColor"/></svg>
+        <span>PrivacyCard</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/">Cards</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </header>
+
+    <a class="back-link" href="/">← all cards</a>
+
+    <main id="card" class="card-panel" data-id="${esc(s.id)}" data-code="${esc(s.code)}">
+      <div class="card-head">
+        <h1>${esc(s.name)}</h1>
+        <p class="lead">${esc(s.program)} ${word} · ${esc(s.country)}</p>
+      </div>
+      <div class="scan-card${PC.isLight(s.color) ? ' light' : ''}" style="--brand:${esc(s.color)}">
+        <div class="label"><span>${esc(s.program)}</span><span>${PC.countryCode(s)}</span></div>
+        <div class="barcode-stage${qr ? ' qr' : ''}">
+          <img id="barcode" src="${c.image}" width="${c.width}" height="${c.height}" alt="${esc(c.alt)}" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="fullscreen">Show full screen</button>
+        <button class="btn" id="copy">Copy number</button>
+        <button class="btn" id="favorite" aria-pressed="false">☆ Favorite</button>
+      </div>
+      <dl class="card-notes">
+        <dt>Note</dt><dd>${esc(s.note)}</dd>
+        <dt>Tip</dt><dd>Turn your screen brightness up so the scanner reads the ${word} first time.</dd>
+        <dt>Number</dt><dd class="mono">${PC.groupDigits(esc(s.code))}</dd>
+      </dl>
+
+      <section class="card-more">
+        <h2>How to use this ${esc(c.title)}</h2>
+        <p>
+          This is a shared ${esc(c.title)} for shops in ${esc(where)}.
+          Open this page at the checkout, tap <em>Show full screen</em> and hold your phone
+          under the scanner. You get the ${esc(s.program)} member price without creating an
+          account, installing an app or giving your email address. You can also save the
+          ${word} image to your phone.
+        </p>
+${related.length ? `        <h2>More loyalty cards in ${esc(country)}</h2>
+        <ul class="related">
+${related.map(o => `          <li><a href="${o.url}">${esc(fullName(o.s))}</a></li>`).join('\n')}
+          <li><a href="/">All ${cards.length} cards</a></li>
+        </ul>
+` : ''}      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> PrivacyCard · <a href="/about.html">About</a> · <a href="/sitemap.xml">Sitemap</a></span>
+      <span>Made by <a href="https://meertens.dev">Roland Meertens</a></span>
+    </footer>
+  </div>
+
+  <script src="/site.js"></script>
+  <script src="/card.js"></script>
+</body>
+</html>
+`;
+}
+
+cards.forEach((c, i) => write(`cards/${c.s.id}/index.html`, cardPage(c, i)));
+
+// ─── Home page ────────────────────────────────────────────────────
+// Same markup site.js draws, so crawlers and no-JS visitors get the full list.
+{
+  const groups = new Map();
+  for (const c of cards) {
+    const k = PC.primaryCountry(c.s);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(c);
+  }
+  let html = '';
+  for (const [country, list] of groups) {
+    html += `
+      <section class="group">
+        <div class="group-head">
+          <h2>${esc(country)}</h2>
+          <span>${list.length} ${list.length === 1 ? 'card' : 'cards'}</span>
+        </div>
+        <div class="grid">
+${list.map(c => `          <div class="store-card-wrap"><a class="store-card${PC.isLight(c.s.color) ? ' light' : ''}" href="${c.url}" style="--brand:${esc(c.s.color)}" title="${esc(c.title)}"><div class="top"><div><div class="store-name">${esc(c.s.name)}</div><div class="store-program">${esc(c.s.program)}</div></div><span class="cc" title="${esc(c.s.country)}">${PC.countryCode(c.s)}</span></div><div class="strip${isQR(c.s) ? ' qr' : ''}"><span class="num">${PC.groupDigits(esc(c.s.code))}</span></div></a></div>`).join('\n')}
+        </div>
+      </section>`;
+  }
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'PrivacyCard',
+        url: SITE + '/',
+        description: 'Shared loyalty card barcodes you can scan without registering.',
+        author: { '@type': 'Person', name: 'Roland Meertens', url: 'https://meertens.dev' }
+      },
+      {
+        '@type': 'ItemList',
+        name: 'Loyalty card barcodes',
+        numberOfItems: cards.length,
+        itemListElement: cards.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: SITE + c.url }))
+      }
+    ]
+  };
+
+  const file = path.join(ROOT, 'index.html');
+  let page = fs.readFileSync(file, 'utf8');
+  const swap = (name, content) => {
+    const re = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(<!-- ${name}:end -->)`);
+    if (!re.test(page)) throw new Error(`index.html is missing the ${name} markers`);
+    page = page.replace(re, (_, a, b) => `${a}${content}${b}`);
+  };
+  swap('cards', html + '\n    ');
+  swap('jsonld', jsonLd(ld));
+  fs.writeFileSync(file, page);
+}
+
+// ─── Sitemap ──────────────────────────────────────────────────────
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>${SITE}/</loc></url>
+  <url><loc>${SITE}/about.html</loc></url>
+  <url><loc>${SITE}/privacy.html</loc></url>
+${cards.map(c => `  <url><loc>${SITE}${c.url}</loc><image:image><image:loc>${SITE}${c.image}</image:loc></image:image></url>`).join('\n')}
+</urlset>
+`);
+
+console.log(`Built ${cards.length} card pages and images.`);
