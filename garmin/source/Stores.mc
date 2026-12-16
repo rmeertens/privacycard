@@ -898,6 +898,26 @@ module Stores {
                 :color   => 0x3643BA,
                 :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
             },
+            {
+                :id      => "mediamarkt-de",
+                :name    => "MediaMarkt",
+                :program => "myMediaMarkt",
+                :country => "DE",
+                :code    => "9814913954741486",
+                :format  => "QR",
+                :color   => 0xDF0000,
+                :bars    => ""
+            },
+            {
+                :id      => "saturn",
+                :name    => "Saturn",
+                :program => "mySaturn",
+                :country => "DE",
+                :code    => "9814913954741486",
+                :format  => "QR",
+                :color   => 0xFF0000,
+                :bars    => ""
+            },
 {
                 :id      => "ikea-fr",
                 :name    => "IKEA",

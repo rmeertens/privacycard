@@ -989,6 +989,28 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at checkout for Decathlon Membership benefits."
   },
+  {
+    id: "mediamarkt-de",
+    name: "MediaMarkt",
+    program: "myMediaMarkt",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#DF0000",
+    code: "9814913954741486",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect myMediaMarkt points. Also valid at Saturn."
+  },
+  {
+    id: "saturn",
+    name: "Saturn",
+    program: "mySaturn",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#FF0000",
+    code: "9814913954741486",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect mySaturn points. Same account as myMediaMarkt."
+  },
   // ─── France ───────────────────────────────────────────────────────
   {
     id: "ikea-fr",
