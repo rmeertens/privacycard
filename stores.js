@@ -624,6 +624,17 @@ window.STORES = [
     note: "Scan at checkout for GAMMAplus discounts in Belgium."
   },
   {
+    id: "lidl-be",
+    name: "Lidl",
+    program: "Lidl Plus",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#0050AA",
+    code: "77320001805457541",
+    format: "QR",
+    note: "Scan at checkout for Lidl Plus prices, coupons, and rewards."
+  },
+  {
     id: "ikea-be",
     name: "IKEA",
     program: "IKEA Family",
