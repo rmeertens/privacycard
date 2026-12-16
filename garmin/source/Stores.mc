@@ -579,6 +579,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "hunkemoller-nl",
+                :name    => "Hunkemöller",
+                :program => "My Hunkemöller membercard",
+                :country => "NL",
+                :code    => "7856464106654898590",
+                :format  => "CODE128",
+                :color   => 0x8A1538,
+                :bars    => "110100111001100001010011100010110101110001101100010001010011001000100101100001110111011011110100010111000110101011110111010011101100101000110001100011101011"
+            },
+            {
                 :id      => "ikea-nl",
                 :name    => "IKEA",
                 :program => "IKEA Family",

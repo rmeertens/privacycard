@@ -633,6 +633,17 @@ window.STORES = [
     note: "Scan at the till to collect H&B points and use member discounts."
   },
   {
+    id: "hunkemoller-nl",
+    name: "Hunkemöller",
+    program: "My Hunkemöller membercard",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#8A1538",
+    code: "7856464106654898590",
+    format: "CODE128",
+    note: "Scan your Hunkemöller membercard in store to collect Passion Points and use member benefits."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
