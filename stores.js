@@ -499,6 +499,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan the loyalty card in store, or quote the loyalty ID, to collect SCHUH CLUB points."
   },
+  {
+    id: "uniqlo-uk",
+    name: "UNIQLO",
+    program: "UNIQLO Membership",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#FF0000",
+    code: "7025791328112",
+    format: "EAN13",
+    note: "Scan the barcode at checkout to link your purchase to UNIQLO Membership."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
