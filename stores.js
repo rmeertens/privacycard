@@ -677,6 +677,17 @@ window.STORES = [
     note: "Scan at checkout to collect Hubo Club points and use member offers."
   },
   {
+    id: "groenrijk",
+    name: "GroenRijk",
+    program: "GroenRijk klantenkaart",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#008D36",
+    code: "00000000014678",
+    format: "CODE128",
+    note: "Scan your GroenRijk klantenkaart at checkout for customer-card benefits and offers."
+  },
+  {
     id: "intratuin",
     name: "Intratuin",
     program: "Intratuin Extra",
