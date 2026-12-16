@@ -7,12 +7,12 @@ to get member discounts without registering an account.
 Live at https://privacycard.meertens.dev.
 
 ## Stack
-- Plain HTML/CSS/JS. The home page draws its tiles with
-  [JsBarcode](https://github.com/lindell/JsBarcode) via CDN.
-- `tools/build.mjs` generates the parts search engines read: one static page
-  per card (`cards/<id>/`), one PNG per barcode (`images/`), the static card
-  list inside `index.html` and `sitemap.xml` (with image entries). The output
-  is committed.
+- Plain static HTML/CSS with a little JS for search, favorites and full screen.
+  No barcode library is loaded in the browser.
+- `tools/build.mjs` draws the codes with [JsBarcode](https://github.com/lindell/JsBarcode)
+  and qrcode-generator and generates one static page per card (`cards/<id>/`),
+  one PNG per barcode (`images/`), the card list inside `index.html` and
+  `sitemap.xml` (with image entries). The output is committed.
 - Deployed via GitHub Pages (CNAME → `privacycard.meertens.dev`).
 
 ## Edit a store
