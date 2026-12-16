@@ -374,7 +374,7 @@ window.STORES = [
     country: "United Kingdom",
     emoji: "🇬🇧",
     color: "#7AB929",
-    code: "9826157710500227",
+    code: "9826157792282603",
     format: "QR",
     note: "Scan at checkout to collect Plus stamps and earn credit."
   },

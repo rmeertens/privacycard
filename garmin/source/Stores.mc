@@ -353,7 +353,7 @@ module Stores {
                 :name    => "Waterstones",
                 :program => "Waterstones Plus",
                 :country => "GB",
-                :code    => "9826157710500227",
+                :code    => "9826157792282603",
                 :format  => "QR",
                 :color   => 0x7AB929,
                 :bars    => ""
