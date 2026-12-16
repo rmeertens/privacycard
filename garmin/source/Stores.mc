@@ -659,6 +659,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "vanharen",
+                :name    => "vanHaren",
+                :program => "vanHaren PLUS",
+                :country => "NL",
+                :code    => "405461300176798795",
+                :format  => "QR",
+                :color   => 0x005A9C,
+                :bars    => ""
+            },
+            {
                 :id      => "hornbach",
                 :name    => "Hornbach",
                 :program => "Hornbach klantenkaart",
