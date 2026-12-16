@@ -609,6 +609,16 @@ module Stores {
                 :bars    => "110100111001100100111010001011110100101111001001001111011101111010100101100001011110111011011100100100001101001100011101011"
             },
 {
+                :id      => "lidl-de",
+                :name    => "Lidl",
+                :program => "Lidl Plus",
+                :country => "DE",
+                :code    => "774900097838682090",
+                :format  => "QR",
+                :color   => 0x0050AA,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-de",
                 :name    => "IKEA",
                 :program => "IKEA Family",
