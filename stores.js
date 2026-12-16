@@ -670,6 +670,17 @@ window.STORES = [
   },
   // ─── Germany ──────────────────────────────────────────────────────
   {
+    id: "lidl-de",
+    name: "Lidl",
+    program: "Lidl Plus",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#0050AA",
+    code: "774900097838682090",
+    format: "QR",
+    note: "Scan at checkout for Lidl Plus prices, coupons, and rewards."
+  },
+  {
     id: "ikea-de",
     name: "IKEA",
     program: "IKEA Family",
