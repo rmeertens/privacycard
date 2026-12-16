@@ -455,6 +455,17 @@ window.STORES = [
     format: "QR",
     note: "Scan at the till to collect Pret Perks stars and use Club Pret benefits."
   },
+  {
+    id: "waterstones",
+    name: "Waterstones",
+    program: "Waterstones Plus",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#6DBE45",
+    code: "7826157719542043",
+    format: "CODE128",
+    note: "Scan to earn a Plus stamp for every £10 spent; 10 stamps become £10 to spend."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
