@@ -299,6 +299,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "nandos",
+                :name    => "Nando’s",
+                :program => "Nando’s Card",
+                :country => "GB",
+                :code    => "18329830653385",
+                :format  => "QR",
+                :color   => 0xE4002B,
+                :bars    => ""
+            },
+            {
                 :id      => "screwfix",
                 :name    => "Screwfix",
                 :program => "Screwfix Card",
