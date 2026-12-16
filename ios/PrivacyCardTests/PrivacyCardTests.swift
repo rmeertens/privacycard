@@ -39,6 +39,7 @@ final class PrivacyCardTests: XCTestCase {
             switch store.format {
             case .qr: request.symbologies = [.qr]
             case .ean13: request.symbologies = [.ean13]
+            case .itf: request.symbologies = [.i2of5]
             case .code128: request.symbologies = [.code128]
             }
             try VNImageRequestHandler(cgImage: big).perform([request])

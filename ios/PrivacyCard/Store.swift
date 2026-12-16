@@ -6,6 +6,7 @@ struct Store: Identifiable, Hashable, Decodable {
     enum Format: String, Decodable {
         case code128 = "CODE128"
         case ean13 = "EAN13"
+        case itf = "ITF"
         case qr = "QR"
     }
 

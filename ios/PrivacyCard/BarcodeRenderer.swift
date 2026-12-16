@@ -8,8 +8,8 @@ enum BarcodeRenderer {
 
     /// Returns a crisp black-on-white image, or nil if the code can't be encoded.
     static func image(for store: Store) -> UIImage? {
-        if store.format == .ean13 {
-            return ean13Image(store.code)
+        if store.format == .ean13 || store.format == .itf {
+            return linearImage(store.format == .ean13 ? ean13Bits(store.code) : itfBits(store.code))
         }
         guard let data = store.code.data(using: .ascii) else { return nil }
         let output: CIImage?
@@ -20,7 +20,7 @@ enum BarcodeRenderer {
             f.quietSpace = 10
             f.barcodeHeight = 60
             output = f.outputImage
-        case .ean13:
+        case .ean13, .itf:
             return nil
         case .qr:
             let f = CIFilter.qrCodeGenerator()
@@ -37,8 +37,8 @@ enum BarcodeRenderer {
         return UIImage(cgImage: cg)
     }
 
-    private static func ean13Image(_ code: String) -> UIImage? {
-        guard let bits = ean13Bits(code) else { return nil }
+    private static func linearImage(_ bits: [Character]?) -> UIImage? {
+        guard let bits = bits else { return nil }
         let quiet = 10
         let scale = 4
         let width = CGFloat((bits.count + quiet * 2) * scale)
@@ -77,6 +77,25 @@ enum BarcodeRenderer {
             out += right[digits[pos]]
         }
         out += "101"
+        return Array(out)
+    }
+
+    private static func itfBits(_ code: String) -> [Character]? {
+        guard code.count % 2 == 0, code.allSatisfy({ $0.isNumber }) else { return nil }
+        let patterns = ["00110", "10001", "01001", "11000", "00101", "10100", "01100", "00011", "10010", "01010"]
+        let digits = code.compactMap { Int(String($0)) }
+        guard digits.count == code.count else { return nil }
+
+        var out = "1010"
+        for pair in stride(from: 0, to: digits.count, by: 2) {
+            let bars = Array(patterns[digits[pair]])
+            let spaces = Array(patterns[digits[pair + 1]])
+            for index in 0..<5 {
+                out += bars[index] == "1" ? "111" : "1"
+                out += spaces[index] == "1" ? "000" : "0"
+            }
+        }
+        out += "11101"
         return Array(out)
     }
 }

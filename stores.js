@@ -831,6 +831,17 @@ window.STORES = [
     note: "Scan the barcode at checkout to collect INTERSPORT CLUB balance."
   },
   {
+    id: "canda-nl",
+    name: "C&A",
+    program: "C&A for you",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#D71920",
+    code: "701220011658355871",
+    format: "ITF",
+    note: "Show this member ID barcode at checkout in Dutch C&A stores."
+  },
+  {
     id: "uniqlo-nl",
     name: "UNIQLO",
     program: "UNIQLO Membership",

@@ -39,6 +39,19 @@ def parse_stores_js(text: str) -> list[dict]:
     return json.loads(body)
 
 
+def itf_bars(code: str) -> str:
+    if not re.fullmatch(r"\d+", code) or len(code) % 2:
+        raise ValueError("ITF must contain an even number of digits")
+    patterns = ["00110", "10001", "01001", "11000", "00101", "10100", "01100", "00011", "10010", "01010"]
+    out = "1010"
+    for pos in range(0, len(code), 2):
+        bars = patterns[int(code[pos])]
+        spaces = patterns[int(code[pos + 1])]
+        for bar, space in zip(bars, spaces):
+            out += ("111" if bar == "1" else "1") + ("000" if space == "1" else "0")
+    return out + "11101"
+
+
 def ean13_bars(code: str) -> str:
     if not re.fullmatch(r"\d{13}", code):
         raise ValueError("EAN13 must contain exactly 13 digits")
@@ -69,6 +82,8 @@ def main() -> int:
             bars = Code128(s["code"], writer=None).build()[0]
         elif s["format"] == "EAN13":
             bars = ean13_bars(s["code"])
+        elif s["format"] == "ITF":
+            bars = itf_bars(s["code"])
         else:
             bars = ""
         print(f'// {s["name"]}')
