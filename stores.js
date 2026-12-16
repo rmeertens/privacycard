@@ -787,6 +787,28 @@ window.STORES = [
     note: "Scan the QR code at checkout to collect PLUSpunten and digital stamps."
   },
   {
+    id: "vomar-nl",
+    name: "Vomar",
+    program: "Klant-is-Koning",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#E30613",
+    code: "2621504383451",
+    format: "EAN13",
+    note: "Scan the barcode at checkout to use your Klant-is-Koning membership."
+  },
+  {
+    id: "uniqlo-nl",
+    name: "UNIQLO",
+    program: "UNIQLO Membership",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#FF0000",
+    code: "7026522657280",
+    format: "EAN13",
+    note: "Scan the barcode at checkout to link your purchase to UNIQLO Membership."
+  },
+  {
     id: "mediamarkt-nl",
     name: "MediaMarkt",
     program: "myMediaMarkt",

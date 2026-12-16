@@ -719,6 +719,26 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "vomar-nl",
+                :name    => "Vomar",
+                :program => "Klant-is-Koning",
+                :country => "NL",
+                :code    => "2621504383451",
+                :format  => "EAN13",
+                :color   => 0xE30613,
+                :bars    => "10101011110010011011001101110010001101001110101010100001010010001000010101110010011101100110101"
+            },
+            {
+                :id      => "uniqlo-nl",
+                :name    => "UNIQLO",
+                :program => "UNIQLO Membership",
+                :country => "NL",
+                :code    => "7026522657280",
+                :format  => "EAN13",
+                :color   => 0xFF0000,
+                :bars    => "10100011010011011010111101110010010011001101101010101000010011101000100110110010010001110010101"
+            },
+            {
                 :id      => "mediamarkt-nl",
                 :name    => "MediaMarkt",
                 :program => "myMediaMarkt",
