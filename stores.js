@@ -578,6 +578,17 @@ window.STORES = [
     note: "Scan in store to use your Hornbach customer card and digital receipts."
   },
   {
+    id: "lidl-nl",
+    name: "Lidl",
+    program: "Lidl Plus",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#0050AA",
+    code: "77310001173194872",
+    format: "QR",
+    note: "Scan at checkout for Lidl Plus prices, coupons, and rewards."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",
