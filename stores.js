@@ -478,6 +478,17 @@ window.STORES = [
     note: "Scan in a LEGO Store to earn Insiders points on purchases."
   },
   {
+    id: "deichmann",
+    name: "Deichmann",
+    program: "DEICHMANN PLUS",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#E30613",
+    code: "405461300176801778",
+    format: "QR",
+    note: "Scan your DEICHMANN PLUS card in store for member prices and benefits."
+  },
+  {
     id: "schuh",
     name: "schuh",
     program: "THE SCHUH CLUB",
