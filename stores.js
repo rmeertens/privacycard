@@ -1459,5 +1459,17 @@ window.STORES = [
     code: "8800000045375",
     format: "CODE128",
     note: "Scan at checkout for PLUS Lekáreň member prices."
+  },
+  // ─── Mexico ────────────────────────────────────────────────────────
+  {
+    id: "chedraui-mx",
+    name: "Chedraui",
+    program: "Monedero MiChedraui",
+    country: "Mexico",
+    emoji: "🇲🇽",
+    color: "#E35205",
+    code: "6671912650639082",
+    format: "CODE128",
+    note: "Show this barcode at checkout to use your MiChedraui account and receive offers."
   }
 ];
