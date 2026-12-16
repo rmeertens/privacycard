@@ -709,6 +709,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "plus-nl",
+                :name    => "PLUS",
+                :program => "PLUSpunten",
+                :country => "NL",
+                :code    => "6064365152104089139",
+                :format  => "QR",
+                :color   => 0x78A22F,
+                :bars    => ""
+            },
+            {
                 :id      => "hoogvliet",
                 :name    => "Hoogvliet",
                 :program => "Hoogvliet klantenkaart",

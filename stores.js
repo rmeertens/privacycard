@@ -776,6 +776,17 @@ window.STORES = [
     note: "Scan at the till to collect H&B points and use member discounts."
   },
   {
+    id: "plus-nl",
+    name: "PLUS",
+    program: "PLUSpunten",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#78A22F",
+    code: "6064365152104089139",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect PLUSpunten and digital stamps."
+  },
+  {
     id: "hoogvliet",
     name: "Hoogvliet",
     program: "Hoogvliet klantenkaart",
