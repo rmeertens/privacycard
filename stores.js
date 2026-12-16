@@ -589,6 +589,17 @@ window.STORES = [
     note: "Scan at checkout for Lidl Plus prices, coupons, and rewards."
   },
   {
+    id: "holland-and-barrett-nl",
+    name: "Holland & Barrett",
+    program: "Mijn H&B",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#004F36",
+    code: "2916002801638",
+    format: "QR",
+    note: "Scan at the till to collect H&B points and use member discounts."
+  },
+  {
     id: "ikea-nl",
     name: "IKEA",
     program: "IKEA Family",

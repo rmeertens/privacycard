@@ -539,6 +539,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "holland-and-barrett-nl",
+                :name    => "Holland & Barrett",
+                :program => "Mijn H&B",
+                :country => "NL",
+                :code    => "2916002801638",
+                :format  => "QR",
+                :color   => 0x004F36,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-nl",
                 :name    => "IKEA",
                 :program => "IKEA Family",
