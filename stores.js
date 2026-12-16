@@ -422,6 +422,17 @@ window.STORES = [
     format: "QR",
     note: "Scan the QR code at the till to identify your CeX membership."
   },
+  {
+    id: "space-nk",
+    name: "Space NK",
+    program: "NDULGE Rewards",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#111111",
+    code: "63385296148182195824",
+    format: "CODE128",
+    note: "Scan your NDULGE card at the till to earn and redeem rewards."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",

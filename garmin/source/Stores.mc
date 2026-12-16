@@ -388,6 +388,16 @@ module Stores {
                 :color   => 0xED1C24,
                 :bars    => ""
             },
+            {
+                :id      => "space-nk",
+                :name    => "Space NK",
+                :program => "NDULGE Rewards",
+                :country => "GB",
+                :code    => "63385296148182195824",
+                :format  => "CODE128",
+                :color   => 0x111111,
+                :bars    => "1101001110010100110000100011000101101110001010111100010100110011101001011110010010011110110010111001110110001011101001100100011101101100011101011"
+            },
 {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
