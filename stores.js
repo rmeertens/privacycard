@@ -820,6 +820,17 @@ window.STORES = [
     note: "Scan the barcode at checkout to collect Kruidvat Club points and use member benefits."
   },
   {
+    id: "intersport-nl",
+    name: "INTERSPORT",
+    program: "INTERSPORT CLUB",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#00579B",
+    code: "223330005028151",
+    format: "CODE128",
+    note: "Scan the barcode at checkout to collect INTERSPORT CLUB balance."
+  },
+  {
     id: "uniqlo-nl",
     name: "UNIQLO",
     program: "UNIQLO Membership",
