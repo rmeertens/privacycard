@@ -466,6 +466,17 @@ window.STORES = [
     format: "QR",
     note: "Scan in store to identify your adiClub membership and receive member benefits."
   },
+  {
+    id: "lego",
+    name: "LEGO",
+    program: "LEGO Insiders",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#D01012",
+    code: "838628484",
+    format: "CODE128",
+    note: "Scan in a LEGO Store to earn Insiders points on purchases."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",

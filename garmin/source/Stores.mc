@@ -429,6 +429,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "lego",
+                :name    => "LEGO",
+                :program => "LEGO Insiders",
+                :country => "GB",
+                :code    => "838628484",
+                :format  => "CODE128",
+                :color   => 0xD01012,
+                :bars    => "11010011100101111001001111010010011100110100111011101101011110111011001001110110010011101100011101011"
+            },
+            {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
                 :program => "Bonuskaart",
