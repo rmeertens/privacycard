@@ -1226,6 +1226,17 @@ window.STORES = [
     note: "Scan or enter this Easy Rewards member number at checkout to earn points."
   },
   {
+    id: "ace-hardware-us",
+    name: "Ace Hardware",
+    program: "Ace Rewards",
+    country: "United States",
+    emoji: "🇺🇸",
+    color: "#D0292B",
+    code: "00000000001808778569",
+    format: "CODE128",
+    note: "Scan or enter this Ace Rewards member ID at checkout to earn points."
+  },
+  {
     id: "ikea-ca",
     name: "IKEA",
     program: "IKEA Family",
