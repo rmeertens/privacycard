@@ -721,6 +721,17 @@ window.STORES = [
     note: "Scan at checkout to collect Scapino Extra’s savings and member benefits."
   },
   {
+    id: "vanharen",
+    name: "vanHaren",
+    program: "vanHaren PLUS",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#005A9C",
+    code: "405461300176798795",
+    format: "QR",
+    note: "Scan your vanHaren PLUS klantenkaart in store for member prices and benefits."
+  },
+  {
     id: "hornbach",
     name: "Hornbach",
     program: "Hornbach klantenkaart",
