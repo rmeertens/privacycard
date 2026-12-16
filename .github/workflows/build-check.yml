@@ -1,0 +1,20 @@
+name: Generated pages are up to date
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+        working-directory: tools
+      - name: Fail when stores.js changed without rebuilding
+        run: |
+          git add -A cards images index.html sitemap.xml
+          git diff --cached --exit-code --stat -- cards index.html sitemap.xml
+          test -z "$(git diff --cached --name-status -- images | grep -v '^M')"
