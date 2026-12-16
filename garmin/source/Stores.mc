@@ -408,6 +408,16 @@ module Stores {
                 :color   => 0x20265B,
                 :bars    => "110100111001100100001010111101000101101110001011110111011101001100110000100101100011101011"
             },
+            {
+                :id      => "pret",
+                :name    => "Pret A Manger",
+                :program => "Pret Perks",
+                :country => "GB",
+                :code    => "PR65Z5VZ2S5Q",
+                :format  => "QR",
+                :color   => 0x9E1B32,
+                :bars    => ""
+            },
 {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
