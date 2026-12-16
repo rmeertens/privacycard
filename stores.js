@@ -477,6 +477,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan in a LEGO Store to earn Insiders points on purchases."
   },
+  {
+    id: "schuh",
+    name: "schuh",
+    program: "THE SCHUH CLUB",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#68E1FD",
+    code: "LOY-CAR-7358947",
+    format: "CODE128",
+    note: "Scan the loyalty card in store, or quote the loyalty ID, to collect SCHUH CLUB points."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
