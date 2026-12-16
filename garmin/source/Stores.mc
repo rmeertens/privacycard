@@ -9,6 +9,16 @@ module Stores {
     function all() {
         return [
             {
+                :id      => "deichmann",
+                :name    => "Deichmann",
+                :program => "DEICHMANN PLUS",
+                :country => "UK",
+                :code    => "405461300176801778",
+                :format  => "QR",
+                :color   => 0xE30613,
+                :bars    => ""
+            },
+            {
                 :id      => "tesco",
                 :name    => "Tesco",
                 :program => "Clubcard",
