@@ -411,6 +411,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan your Matalan Me Rewards card at checkout to access member offers and rewards."
   },
+  {
+    id: "cex",
+    name: "CeX",
+    program: "CeX Membership",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#ED1C24",
+    code: "9209 9650 0752 8348 62",
+    format: "QR",
+    note: "Scan the QR code at the till to identify your CeX membership."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
