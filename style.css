@@ -182,11 +182,14 @@ h2 { font-size: 1.6rem; }
   gap: 22px;
 }
 
+.store-card-wrap { position: relative; }
+
 /* A tile drawn like the physical plastic card. */
 .store-card {
   --fg: #fff;
   position: relative;
   display: flex;
+  width: 100%;
   flex-direction: column;
   aspect-ratio: 1.586;
   border-radius: 12px;
@@ -238,7 +241,27 @@ h2 { font-size: 1.6rem; }
   border-radius: 3px;
   padding: 0 4px;
   flex: none;
+  margin-right: 34px;
 }
+
+.favorite-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(26, 24, 19, 0.25);
+}
+.favorite-toggle:hover { background: var(--white); transform: scale(1.06); }
+.favorite-toggle.active { color: #b66a00; background: #f7d36b; }
 
 .store-card .strip {
   margin: auto 10px 10px;

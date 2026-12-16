@@ -111,6 +111,8 @@
 
     function tile(s) {
       const isQR = (s.format || '').toUpperCase() === 'QR';
+      const wrap = document.createElement('div');
+      wrap.className = 'store-card-wrap';
       const a = document.createElement('a');
       a.className = 'store-card' + (PC.isLight(s.color) ? ' light' : '');
       a.href = 'card.html?id=' + encodeURIComponent(s.id);
@@ -127,7 +129,35 @@
           <span class="num">${PC.groupDigits(PC.escape(s.code))}</span>
         </div>`;
       drawCode(s, a.querySelector('.strip'));
-      return a;
+
+      const favorite = document.createElement('button');
+      favorite.type = 'button';
+      favorite.className = 'favorite-toggle' + (PC.isFavorite(s.id) ? ' active' : '');
+      favorite.textContent = PC.isFavorite(s.id) ? '★' : '☆';
+      favorite.setAttribute('aria-pressed', PC.isFavorite(s.id) ? 'true' : 'false');
+      favorite.setAttribute('aria-label', (PC.isFavorite(s.id) ? 'Remove ' : 'Favorite ') + s.name);
+      favorite.title = PC.isFavorite(s.id) ? 'Remove favorite' : 'Favorite this card';
+      favorite.addEventListener('click', () => {
+        PC.toggleFavorite(s.id);
+        render(search.value);
+      });
+
+      wrap.append(a, favorite);
+      return wrap;
+    }
+
+    function appendGroup(title, stores) {
+      const section = document.createElement('section');
+      section.className = 'group';
+      section.innerHTML = `
+        <div class="group-head">
+          <h2>${PC.escape(title)}</h2>
+          <span>${stores.length} ${stores.length === 1 ? 'card' : 'cards'}</span>
+        </div>
+        <div class="grid"></div>`;
+      const grid = section.querySelector('.grid');
+      stores.forEach(s => grid.appendChild(tile(s)));
+      groupsEl.appendChild(section);
     }
 
     function render(filter) {
@@ -144,26 +174,19 @@
         return;
       }
 
+      const favoriteIds = new Set(PC.favorites());
+      const favoriteMatches = matches.filter(s => favoriteIds.has(s.id));
+      const regularMatches = matches.filter(s => !favoriteIds.has(s.id));
+      if (favoriteMatches.length) appendGroup('Favorites', favoriteMatches);
+
       const groups = new Map();
-      for (const s of matches) {
+      for (const s of regularMatches) {
         const c = PC.primaryCountry(s);
         if (!groups.has(c)) groups.set(c, []);
         groups.get(c).push(s);
       }
 
-      for (const [country, stores] of groups) {
-        const section = document.createElement('section');
-        section.className = 'group';
-        section.innerHTML = `
-          <div class="group-head">
-            <h2>${PC.escape(country)}</h2>
-            <span>${stores.length} ${stores.length === 1 ? 'card' : 'cards'}</span>
-          </div>
-          <div class="grid"></div>`;
-        const grid = section.querySelector('.grid');
-        stores.forEach(s => grid.appendChild(tile(s)));
-        groupsEl.appendChild(section);
-      }
+      for (const [country, stores] of groups) appendGroup(country, stores);
     }
 
     search.addEventListener('input', e => render(e.target.value));
