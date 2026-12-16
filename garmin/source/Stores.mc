@@ -419,6 +419,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "adidas",
+                :name    => "adidas",
+                :program => "adiClub",
+                :country => "GB",
+                :code    => "ADIGB68203604368",
+                :format  => "QR",
+                :color   => 0x000000,
+                :bars    => ""
+            },
+            {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
                 :program => "Bonuskaart",
