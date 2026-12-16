@@ -378,6 +378,16 @@ module Stores {
                 :color   => 0xD22630,
                 :bars    => "110100111001111000101011011011110110100010001100100111011011001100100100110001011110111011001110010100101100001100011101011"
             },
+            {
+                :id      => "cex",
+                :name    => "CeX",
+                :program => "CeX Membership",
+                :country => "GB",
+                :code    => "9209 9650 0752 8348 62",
+                :format  => "QR",
+                :color   => 0xED1C24,
+                :bars    => ""
+            },
 {
                 :id      => "albert-heijn",
                 :name    => "Albert Heijn",
