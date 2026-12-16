@@ -809,6 +809,17 @@ window.STORES = [
     note: "Scan the barcode at checkout to use your Klant-is-Koning membership."
   },
   {
+    id: "kruidvat-nl",
+    name: "Kruidvat",
+    program: "Kruidvat Club",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#E30613",
+    code: "2622020431657",
+    format: "EAN13",
+    note: "Scan the barcode at checkout to collect Kruidvat Club points and use member benefits."
+  },
+  {
     id: "uniqlo-nl",
     name: "UNIQLO",
     program: "UNIQLO Membership",
