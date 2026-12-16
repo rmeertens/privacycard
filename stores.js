@@ -455,6 +455,17 @@ window.STORES = [
     format: "QR",
     note: "Scan at the till to collect Pret Perks stars and use Club Pret benefits."
   },
+  {
+    id: "adidas",
+    name: "adidas",
+    program: "adiClub",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#000000",
+    code: "ADIGB68203604368",
+    format: "QR",
+    note: "Scan in store to identify your adiClub membership and receive member benefits."
+  },
   // ─── Netherlands ──────────────────────────────────────────────────
   {
     id: "albert-heijn",
