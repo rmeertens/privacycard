@@ -335,6 +335,17 @@ window.STORES = [
     note: "Scan your Camden Garden Centre Reward Card every time you shop."
   },
   {
+    id: "squires",
+    name: "Squire's Garden Centres",
+    program: "Friends of Squire's",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#A60B47",
+    code: "VM746B6L",
+    format: "CODE128",
+    note: "Scan your Friends of Squire's card each time you shop to collect rewards."
+  },
+  {
     id: "ryman",
     name: "Ryman",
     program: "Ryman Rewards",
