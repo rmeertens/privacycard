@@ -579,6 +579,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "hoogvliet",
+                :name    => "Hoogvliet",
+                :program => "Hoogvliet klantenkaart",
+                :country => "NL",
+                :code    => "2622375814778",
+                :format  => "CODE128",
+                :color   => 0x00A9E0,
+                :bars    => "110100111001110010011011001110100100011010001110110001010011001110111101110101011110111011101001100111100100101100011101011"
+            },
+            {
                 :id      => "hunkemoller-nl",
                 :name    => "Hunkemöller",
                 :program => "My Hunkemöller membercard",

@@ -633,6 +633,17 @@ window.STORES = [
     note: "Scan at the till to collect H&B points and use member discounts."
   },
   {
+    id: "hoogvliet",
+    name: "Hoogvliet",
+    program: "Hoogvliet klantenkaart",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#00A9E0",
+    code: "2622375814778",
+    format: "CODE128",
+    note: "Scan your Hoogvliet klantenkaart at checkout for customer-card benefits and offers."
+  },
+  {
     id: "hunkemoller-nl",
     name: "Hunkemöller",
     program: "My Hunkemöller membercard",
