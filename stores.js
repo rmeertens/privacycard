@@ -606,8 +606,8 @@ window.STORES = [
     country: "Netherlands",
     emoji: "🇳🇱",
     color: "#D71920",
-    code: "2622509069975",
-    format: "CODE128",
+    code: "2622509075464",
+    format: "EAN13",
     note: "Scan at checkout for Mijn Gall & Gall discounts and points."
   },
   {
