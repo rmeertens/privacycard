@@ -719,6 +719,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "mediamarkt-nl",
+                :name    => "MediaMarkt",
+                :program => "myMediaMarkt",
+                :country => "NL",
+                :code    => "9813100949706617",
+                :format  => "QR",
+                :color   => 0xDF0000,
+                :bars    => ""
+            },
+            {
                 :id      => "hoogvliet",
                 :name    => "Hoogvliet",
                 :program => "Hoogvliet klantenkaart",
