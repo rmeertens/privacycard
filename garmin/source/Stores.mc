@@ -279,6 +279,16 @@ module Stores {
                 :bars    => "1101001110011000101000110011011001100100001010111001100100101111001100011101011"
             },
             {
+                :id      => "costa",
+                :name    => "Costa Coffee",
+                :program => "Costa Club",
+                :country => "GB",
+                :code    => "9980001899107000329896",
+                :format  => "QR",
+                :color   => 0xA31E22,
+                :bars    => ""
+            },
+            {
                 :id      => "screwfix",
                 :name    => "Screwfix",
                 :program => "Screwfix Card",

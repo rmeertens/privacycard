@@ -302,6 +302,17 @@ window.STORES = [
     note: "Scan at checkout to collect loyalty points and member offers."
   },
   {
+    id: "costa",
+    name: "Costa Coffee",
+    program: "Costa Club",
+    country: "United Kingdom",
+    emoji: "🇬🇧",
+    color: "#A31E22",
+    code: "9980001899107000329896",
+    format: "QR",
+    note: "Scan at the till to collect beans and redeem Costa Club rewards."
+  },
+  {
     id: "screwfix",
     name: "Screwfix",
     program: "Screwfix Card",
