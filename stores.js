@@ -1081,6 +1081,17 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at checkout for Decathlon Membership benefits."
   },
+  {
+    id: "dia-es",
+    name: "Dia",
+    program: "CLUB Dia",
+    country: "Spain",
+    emoji: "🇪🇸",
+    color: "#E30613",
+    code: "2811480890979",
+    format: "EAN13",
+    note: "Scan at checkout for CLUB Dia prices and coupons."
+  },
   // ─── Italy ────────────────────────────────────────────────────────
   {
     id: "ikea-it",
