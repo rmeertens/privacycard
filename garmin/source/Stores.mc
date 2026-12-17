@@ -589,6 +589,16 @@ module Stores {
                 :bars    => "110100111001110011010011011001100110110011001101100110011011001100100011011101110100011011011101110100001101001100011101011"
             },
             {
+                :id      => "xenos-nl",
+                :name    => "Xenos",
+                :program => "Xtra Xenos",
+                :country => "NL",
+                :code    => "9690006406265",
+                :format  => "QR",
+                :color   => 0x009D9A,
+                :bars    => ""
+            },
+            {
                 :id      => "air-miles",
                 :name    => "Air Miles",
                 :program => "Air Miles",

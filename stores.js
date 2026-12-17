@@ -644,6 +644,17 @@ window.STORES = [
     note: "Scan at checkout to collect Welkoop points and use personal vouchers."
   },
   {
+    id: "xenos-nl",
+    name: "Xenos",
+    program: "Xtra Xenos",
+    country: "Netherlands",
+    emoji: "🇳🇱",
+    color: "#009D9A",
+    code: "9690006406265",
+    format: "QR",
+    note: "Scan the QR code at checkout for Xtra Xenos member deals."
+  },
+  {
     id: "air-miles",
     name: "Air Miles",
     program: "Air Miles",
