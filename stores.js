@@ -1451,6 +1451,19 @@ window.STORES = [
     note: "Scan the QR code at the till for Subway Rewards."
   },
 
+  // ─── Czechia ──────────────────────────────────────────────────────
+  {
+    id: "billa-cz",
+    name: "Billa",
+    program: "BILLA klub",
+    country: "Czechia",
+    emoji: "🇨🇿",
+    color: "#FFD200",
+    code: "0400141859206",
+    format: "EAN13",
+    note: "Scan at checkout for BILLA klub member prices."
+  },
+
   // ─── Slovakia ─────────────────────────────────────────────────────
   {
     id: "billa-sk",
