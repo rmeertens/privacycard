@@ -1193,17 +1193,6 @@ window.STORES = [
     note: "Scan at MOL service stations to collect MOL Move points and get fuel discounts."
   },
   {
-    id: "multipluscard-hr",
-    name: "Konzum",
-    program: "MultiPlusCard",
-    country: "Croatia",
-    emoji: "🇭🇷",
-    color: "#E30613",
-    code: "mHR;1;QxjN85Fm7QFvyWB/lcDsiyCY+ruWLFotm1jbVEo7vzMjwjXezZe4YTcWweLut9YyM3cFVAv8vZsRH706PylhbQ==",
-    format: "QR",
-    note: "Scan the QR code at the till in Konzum and other MultiPlusCard partners to collect bonus euros."
-  },
-  {
     id: "ikea-us",
     name: "IKEA",
     program: "IKEA Family",
