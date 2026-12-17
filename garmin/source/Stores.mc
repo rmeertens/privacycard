@@ -1070,6 +1070,16 @@ module Stores {
             },
             {
             {
+                :id      => "mol-move-hu",
+                :name    => "MOL",
+                :program => "MOL Move",
+                :country => "HU",
+                :code    => "6369472231613426",
+                :format  => "CODE128",
+                :color   => 0x00585E,
+                :bars    => "110100111001010011000010110010000100011101101100111010011011000110110010000101000101100011100100110111011110101100011101011"
+            },
+            {
                 :id      => "multipluscard-hr",
                 :name    => "Konzum",
                 :program => "MultiPlusCard",

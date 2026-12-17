@@ -1182,6 +1182,17 @@ window.STORES = [
     note: "Scan the QR code at the till for IKEA Family prices and free hot drinks."
   },
   {
+    id: "mol-move-hu",
+    name: "MOL",
+    program: "MOL Move",
+    country: "Hungary",
+    emoji: "🇭🇺",
+    color: "#00585E",
+    code: "6369472231613426",
+    format: "CODE128",
+    note: "Scan at MOL service stations to collect MOL Move points and get fuel discounts."
+  },
+  {
     id: "multipluscard-hr",
     name: "Konzum",
     program: "MultiPlusCard",
