@@ -1310,6 +1310,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "billa-cz",
+                :name    => "Billa",
+                :program => "BILLA klub",
+                :country => "CZ",
+                :code    => "0400141859206",
+                :format  => "EAN13",
+                :color   => 0xFFD200,
+                :bars    => "10101000110001101000110100110010100011001100101010100100010011101110100110110011100101010000101"
+            },
+            {
                 :id      => "billa-sk",
                 :name    => "Billa",
                 :program => "Billa Bonus",
