@@ -1200,6 +1200,16 @@ module Stores {
                 :bars    => "11010011100110010001001101100110011011001100100111101001100010010010001001100110111001001100011101011"
             },
             {
+                :id      => "barnes-noble-us",
+                :name    => "Barnes & Noble",
+                :program => "Barnes & Noble Rewards",
+                :country => "US",
+                :code    => "5583434172",
+                :format  => "CODE128",
+                :color   => 0x1D7D91,
+                :bars    => "110100111001110100011010111100100101100011101100010001010011000010110111000101100011101011"
+            },
+            {
                 :id      => "walgreens-us",
                 :name    => "Walgreens",
                 :program => "myWalgreens",

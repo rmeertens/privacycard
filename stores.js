@@ -1328,6 +1328,17 @@ window.STORES = [
     note: "Scan at checkout for Kroger member prices."
   },
   {
+    id: "barnes-noble-us",
+    name: "Barnes & Noble",
+    program: "Barnes & Noble Rewards",
+    country: "United States",
+    emoji: "🇺🇸",
+    color: "#1D7D91",
+    code: "5583434172",
+    format: "CODE128",
+    note: "Scan at checkout to collect Barnes & Noble Rewards stamps."
+  },
+  {
     id: "walgreens-us",
     name: "Walgreens",
     program: "myWalgreens",
