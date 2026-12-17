@@ -89,16 +89,19 @@
   <url><loc>https://privacycard.meertens.dev/cards/lidl-be/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/lidl-plus-belgium-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/ikea-be/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-belgium-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-be/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-belgium-barcode.png</image:loc></image:image></url>
+  <url><loc>https://privacycard.meertens.dev/cards/hunkemoller-be/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/my-hunkemoller-membercard-belgium-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/lidl-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/lidl-plus-germany-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/ikea-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-germany-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-germany-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/c-and-a-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/c-and-a-for-you-germany-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/mediamarkt-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/mymediamarkt-germany-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/saturn/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/mysaturn-qr-code.png</image:loc></image:image></url>
+  <url><loc>https://privacycard.meertens.dev/cards/hunkemoller-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/my-hunkemoller-membercard-germany-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/ikea-fr/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-france-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-fr/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-france-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/monoprix/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/monoprix-carte-m-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/picard/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/picard-and-nous-barcode.png</image:loc></image:image></url>
+  <url><loc>https://privacycard.meertens.dev/cards/hunkemoller-fr/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/my-hunkemoller-membercard-france-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/ikea-es/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-spain-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-es/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-spain-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/dia-es/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/club-dia-barcode.png</image:loc></image:image></url>
@@ -106,6 +109,7 @@
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-it/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-italy-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-at/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-austria-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/mediamarkt-at/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/mymediamarkt-austria-qr-code.png</image:loc></image:image></url>
+  <url><loc>https://privacycard.meertens.dev/cards/hunkemoller-at/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/my-hunkemoller-membercard-austria-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-pl/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-poland-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-hu/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-hungary-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-hr/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-croatia-barcode.png</image:loc></image:image></url>

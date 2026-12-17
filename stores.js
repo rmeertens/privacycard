@@ -954,6 +954,18 @@ window.STORES = [
     format: "CODE128",
     note: "Scan at checkout for Decathlon Membership benefits."
   },
+  {
+    id: "hunkemoller-be",
+    name: "Hunkemöller",
+    program: "My Hunkemöller membercard",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#8A1538",
+    code: "7856464106654898590",
+    format: "CODE128",
+    note: "Scan your Hunkemöller membercard in store to collect Passion Points and use member benefits."
+  },
+
   // ─── Germany ──────────────────────────────────────────────────────
   {
     id: "lidl-de",
@@ -1022,6 +1034,18 @@ window.STORES = [
     format: "QR",
     note: "Scan the QR code at checkout to collect mySaturn points. Same account as myMediaMarkt."
   },
+  {
+    id: "hunkemoller-de",
+    name: "Hunkemöller",
+    program: "My Hunkemöller membercard",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#8A1538",
+    code: "7856464106654898590",
+    format: "CODE128",
+    note: "Scan your Hunkemöller membercard in store to collect Passion Points and use member benefits."
+  },
+
   // ─── France ───────────────────────────────────────────────────────
   {
     id: "ikea-fr",
@@ -1066,6 +1090,18 @@ window.STORES = [
     code: "9901048737686",
     format: "CODE128",
     note: "Scan at checkout for Picard&Nous immediate discounts and points."
+  },
+
+  {
+    id: "hunkemoller-fr",
+    name: "Hunkemöller",
+    program: "My Hunkemöller membercard",
+    country: "France",
+    emoji: "🇫🇷",
+    color: "#8A1538",
+    code: "7856464106654898590",
+    format: "CODE128",
+    note: "Scan your Hunkemöller membercard in store to collect Passion Points and use member benefits."
   },
 
   // ─── Spain ────────────────────────────────────────────────────────
@@ -1147,6 +1183,17 @@ window.STORES = [
     code: "9814301004004399",
     format: "QR",
     note: "Scan the QR code at checkout to collect myMediaMarkt points."
+  },
+  {
+    id: "hunkemoller-at",
+    name: "Hunkemöller",
+    program: "My Hunkemöller membercard",
+    country: "Austria",
+    emoji: "🇦🇹",
+    color: "#8A1538",
+    code: "7856464106654898590",
+    format: "CODE128",
+    note: "Scan your Hunkemöller membercard in store to collect Passion Points and use member benefits."
   },
   {
     id: "decathlon-pl",
