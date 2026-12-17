@@ -92,6 +92,7 @@
   <url><loc>https://privacycard.meertens.dev/cards/lidl-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/lidl-plus-germany-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/ikea-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-germany-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-germany-barcode.png</image:loc></image:image></url>
+  <url><loc>https://privacycard.meertens.dev/cards/c-and-a-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/c-and-a-for-you-germany-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/mediamarkt-de/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/mymediamarkt-germany-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/saturn/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/mysaturn-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/ikea-fr/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-france-qr-code.png</image:loc></image:image></url>
@@ -104,6 +105,7 @@
   <url><loc>https://privacycard.meertens.dev/cards/ikea-it/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/ikea-family-italy-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-it/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-italy-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-at/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-austria-barcode.png</image:loc></image:image></url>
+  <url><loc>https://privacycard.meertens.dev/cards/mediamarkt-at/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/mymediamarkt-austria-qr-code.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-pl/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-poland-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-hu/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-hungary-barcode.png</image:loc></image:image></url>
   <url><loc>https://privacycard.meertens.dev/cards/decathlon-hr/</loc><image:image><image:loc>https://privacycard.meertens.dev/images/decathlon-membership-croatia-barcode.png</image:loc></image:image></url>
