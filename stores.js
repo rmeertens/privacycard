@@ -1116,6 +1116,50 @@ window.STORES = [
     note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
+    id: "decathlon-at",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Austria",
+    emoji: "🇦🇹",
+    color: "#3643BA",
+    code: "2094820744693",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
+  {
+    id: "decathlon-pl",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Poland",
+    emoji: "🇵🇱",
+    color: "#3643BA",
+    code: "2094820744693",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
+  {
+    id: "decathlon-hu",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Hungary",
+    emoji: "🇭🇺",
+    color: "#3643BA",
+    code: "2094820744693",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
+  {
+    id: "decathlon-hr",
+    name: "Decathlon",
+    program: "Decathlon Membership",
+    country: "Croatia",
+    emoji: "🇭🇷",
+    color: "#3643BA",
+    code: "2094820744693",
+    format: "CODE128",
+    note: "Scan at checkout for Decathlon Membership benefits."
+  },
+  {
     id: "ikea-at",
     name: "IKEA",
     program: "IKEA Family",
