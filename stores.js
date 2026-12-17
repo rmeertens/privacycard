@@ -990,6 +990,17 @@ window.STORES = [
     note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
+    id: "c-and-a-de",
+    name: "C&A",
+    program: "C&A for you",
+    country: "Germany",
+    emoji: "🇩🇪",
+    color: "#F9B936",
+    code: "701220002658523221",
+    format: "ITF",
+    note: "Scan at checkout for C&A for you membership benefits."
+  },
+  {
     id: "mediamarkt-de",
     name: "MediaMarkt",
     program: "myMediaMarkt",
@@ -1125,6 +1136,17 @@ window.STORES = [
     code: "2094820744693",
     format: "CODE128",
     note: "Scan at checkout for Decathlon Membership benefits."
+  },
+  {
+    id: "mediamarkt-at",
+    name: "MediaMarkt",
+    program: "myMediaMarkt",
+    country: "Austria",
+    emoji: "🇦🇹",
+    color: "#DF0000",
+    code: "9814301004004399",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect myMediaMarkt points."
   },
   {
     id: "decathlon-pl",
