@@ -1069,6 +1069,17 @@ module Stores {
                 :bars    => ""
             },
             {
+            {
+                :id      => "multipluscard-hr",
+                :name    => "Konzum",
+                :program => "MultiPlusCard",
+                :country => "HR",
+                :code    => "mHR;1;QxjN85Fm7QFvyWB/lcDsiyCY+ruWLFotm1jbVEo7vzMjwjXezZe4YTcWweLut9YyM3cFVAv8vZsRH706PylhbQ==",
+                :format  => "QR",
+                :color   => 0xE30613,
+                :bars    => ""
+            },
+            {
                 :id      => "ikea-us",
                 :name    => "IKEA",
                 :program => "IKEA Family",
