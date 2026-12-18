@@ -1507,6 +1507,17 @@ window.STORES = [
     format: "EAN13",
     note: "Scan at checkout for BILLA klub member prices."
   },
+  {
+    id: "rossmann-cz",
+    name: "Rossmann",
+    program: "ROSSMANN CLUB",
+    country: "Czechia",
+    emoji: "🇨🇿",
+    color: "#E30613",
+    code: "9991034572209",
+    format: "CODE128",
+    note: "Scan at checkout for ROSSMANN CLUB prices and points."
+  },
 
   // ─── Slovakia ─────────────────────────────────────────────────────
   {
