@@ -1196,6 +1196,17 @@ window.STORES = [
     note: "Scan the QR code at checkout to collect myMediaMarkt points."
   },
   {
+    id: "mediamarkt-be",
+    name: "MediaMarkt",
+    program: "myMediaMarkt",
+    country: "Belgium",
+    emoji: "🇧🇪",
+    color: "#DF0000",
+    code: "9813200924524110",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect myMediaMarkt points."
+  },
+  {
     id: "hunkemoller-at",
     name: "Hunkemöller",
     program: "My Hunkemöller membercard",
