@@ -1229,6 +1229,17 @@ window.STORES = [
     note: "Scan at checkout for Decathlon Membership benefits."
   },
   {
+    id: "mediamarkt-pl",
+    name: "MediaMarkt",
+    program: "myMediaMarkt",
+    country: "Poland",
+    emoji: "🇵🇱",
+    color: "#DF0000",
+    code: "9814800945917428",
+    format: "QR",
+    note: "Scan the QR code at checkout to collect myMediaMarkt points."
+  },
+  {
     id: "decathlon-hu",
     name: "Decathlon",
     program: "Decathlon Membership",
