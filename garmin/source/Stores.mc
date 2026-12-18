@@ -1089,6 +1089,16 @@ module Stores {
                 :bars    => ""
             },
             {
+                :id      => "mediamarkt-be",
+                :name    => "MediaMarkt",
+                :program => "myMediaMarkt",
+                :country => "BE",
+                :code    => "9813200924524110",
+                :format  => "QR",
+                :color   => 0xDF0000,
+                :bars    => ""
+            },
+            {
                 :id      => "decathlon-pl",
                 :name    => "Decathlon",
                 :program => "Decathlon Membership",
