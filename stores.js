@@ -19,7 +19,7 @@ window.STORES = [
     country: "United Kingdom",
     emoji: "🇬🇧",
     color: "#F06C00",
-    code: "9826300079614571032",
+    code: "91921130030",
     format: "CODE128",
     note: "Nectar prices apply at the till."
   },
