@@ -27,3 +27,8 @@ cd tools && npm install && npm run build
 
 A GitHub Actions check fails when `stores.js` and the generated files are out
 of sync.
+
+## Add a blog post
+
+Posts are plain HTML. Copy an existing `blog/<slug>/index.html`, link the new
+post from `blog/index.html` and run the build, which adds it to `sitemap.xml`.

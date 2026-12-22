@@ -2,7 +2,7 @@
 //   images/<name>-barcode.png   one real image per card (Google Images)
 //   cards/<id>/index.html       one static page per card
 //   index.html                  static card list between the cards:start/end markers
-//   sitemap.xml                 pages + image entries
+//   sitemap.xml                 pages, blog posts found in blog/ and image entries
 // Run `npm install && npm run build` in tools/ after editing stores.js.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -314,6 +314,7 @@ ${HEAD_COMMON}
       </a>
       <nav class="site-nav">
         <a href="/">Cards</a>
+        <a href="/blog/">Blog</a>
         <a href="/about.html">About</a>
       </nav>
     </header>
@@ -429,11 +430,18 @@ ${list.map(c => `          <div class="store-card-wrap" data-id="${esc(c.s.id)}"
 }
 
 // ─── Sitemap ──────────────────────────────────────────────────────
+// The blog is written by hand: blog/index.html plus one blog/<slug>/index.html per post.
+const blogPages = ['/blog/', ...fs.readdirSync(path.join(ROOT, 'blog'))
+  .filter(d => fs.existsSync(path.join(ROOT, 'blog', d, 'index.html')))
+  .sort()
+  .map(d => `/blog/${d}/`)];
+
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${SITE}/</loc></url>
   <url><loc>${SITE}/about.html</loc></url>
   <url><loc>${SITE}/privacy.html</loc></url>
+${blogPages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
 ${cards.map(c => `  <url><loc>${SITE}${c.url}</loc><image:image><image:loc>${SITE}${c.image}</image:loc></image:image></url>`).join('\n')}
 </urlset>
 `);
