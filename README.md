@@ -15,6 +15,13 @@ Live at https://privacycard.meertens.dev.
   `sitemap.xml` (with image entries). The output is committed.
 - Deployed via GitHub Pages (CNAME → `privacycard.meertens.dev`).
 
+## Card feed
+
+The build also writes the whole list to [`api/v1/cards.json`](./api/v1/cards.json). The iPhone app
+checks it for changes, so a pushed card reaches people without an app update. Apps already installed
+depend on it: only add fields to v1, never rename or remove them. A new barcode format needs an app
+update first; older apps skip cards whose format they don't know.
+
 ## Edit a store
 
 All loyalty cards live in [`stores.js`](./stores.js). Update the `code`

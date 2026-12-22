@@ -3,6 +3,7 @@
 //   cards/<id>/index.html       one static page per card
 //   index.html                  static card list between the cards:start/end markers
 //   sitemap.xml                 pages, blog posts found in blog/ and image entries
+//   api/v1/cards.json           the card list as data, which the iPhone app checks for changes
 // Run `npm install && npm run build` in tools/ after editing stores.js.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -455,5 +456,21 @@ ${blogPages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
 ${cards.map(c => `  <url><loc>${SITE}${c.url}</loc><image:image><image:loc>${SITE}${c.image}</image:loc></image:image></url>`).join('\n')}
 </urlset>
 `);
+
+// ─── Card feed ────────────────────────────────────────────────────
+// Installed apps read this, so within v1 only add fields: never rename, remove or retype one.
+// No timestamp: the file, and so its ETag, must only change when a card does.
+{
+  const text = ['id', 'name', 'program', 'country', 'emoji', 'color', 'code', 'format', 'note'];
+  const feed = STORES.map(s => {
+    const card = Object.fromEntries(text.map(k => [k, k === 'format' ? (s.format || 'CODE128').toUpperCase() : s[k] ?? '']));
+    for (const k of text) if (typeof card[k] !== 'string') throw new Error(`${s.id}: ${k} must be text`);
+    for (const k of ['id', 'name', 'country', 'code']) if (!card[k]) throw new Error(`${s.id || s.name}: ${k} is missing`);
+    if (!/^#[0-9a-f]{6}$/i.test(card.color)) throw new Error(`${s.id}: color must look like #1a2b3c`);
+    return card;
+  });
+  if (new Set(feed.map(c => c.id)).size !== feed.length) throw new Error('Card ids must be unique');
+  write('api/v1/cards.json', `{"version":1,"cards":[\n${feed.map(c => JSON.stringify(c)).join(',\n')}\n]}\n`);
+}
 
 console.log(`Built ${cards.length} card pages and images.`);

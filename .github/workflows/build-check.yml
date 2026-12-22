@@ -15,6 +15,6 @@ jobs:
         working-directory: tools
       - name: Fail when stores.js changed without rebuilding
         run: |
-          git add -A cards images index.html sitemap.xml
-          git diff --cached --exit-code --stat -- cards index.html sitemap.xml
+          git add -A api cards images index.html sitemap.xml
+          git diff --cached --exit-code --stat -- api cards index.html sitemap.xml
           test -z "$(git diff --cached --name-status -- images | grep -v '^M')"
