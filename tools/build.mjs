@@ -136,6 +136,15 @@ function rects(bits, x0, y0, unit, h) {
   return out;
 }
 
+// Site logo, name and address for the lower-left of every code image, so people who
+// find one on Google Images know where it came from. It sits below the white margin
+// scanners need around the code. Greys only, to keep the PNGs 8-bit greyscale.
+const BRAND_H = 76;
+const brand = y => `<g transform="translate(24 ${y + 8})">` +
+  `<path fill="#111" transform="scale(2)" d="M0 0h2v22H0zm4 0h1v22H4zm3 0h3v22H7zm5 0h1v22h-1zm3 0h2v22h-2zm4 0h1v22h-1zm3 0h1v22h-1zm2 0h2v22h-2z"/>` +
+  `<text x="68" y="20" fill="#111" font-family="IBM Plex Mono" font-size="28">PrivacyCard</text>` +
+  `<text x="68" y="43" fill="#555" font-family="IBM Plex Mono" font-size="20">${SITE.replace('https://', '')}</text></g>`;
+
 // White image with the code and, when it is short enough to type, the number below it.
 function codeSvg(s) {
   const label = PC.groupDigits(s.code);
@@ -157,14 +166,15 @@ function codeSvg(s) {
   }
   const showLabel = labelWidth <= bodyW + pad;
   const w = bodyW + pad * 2;
-  const h = bodyH + pad * 2 + (showLabel ? fontSize + 24 : 0);
+  const codeH = bodyH + pad * 2 + (showLabel ? fontSize + 24 : 0);
+  const h = codeH + BRAND_H;
   const text = showLabel
     ? `<text x="${w / 2}" y="${pad + bodyH + 24 + fontSize * 0.8}" font-family="IBM Plex Mono" font-size="${fontSize}" text-anchor="middle">${esc(label)}</text>`
     : '';
   return {
     width: w,
     height: h,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${body}${text}</g></svg>`
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${body}${text}</g>${brand(codeH)}</svg>`
   };
 }
 
