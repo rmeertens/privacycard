@@ -27,14 +27,3 @@ cd tools && npm install && npm run build
 
 A GitHub Actions check fails when `stores.js` and the generated files are out
 of sync.
-
-## Garmin watch app
-
-A Connect IQ port for the fēnix 7 Pro (and other fēnix 7 family devices)
-lives in [`garmin/`](./garmin). See [`garmin/README.md`](./garmin/README.md)
-for build instructions.
-
-## iPhone app
-
-A native SwiftUI app lives in [`ios/`](./ios) and reads the same `stores.js`.
-See [`ios/README.md`](./ios/README.md) to build, test and release it.
