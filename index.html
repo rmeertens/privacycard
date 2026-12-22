@@ -67,8 +67,9 @@
 
     <div class="search-row">
       <label for="search">Find</label>
-      <input id="search" type="search" placeholder="Tesco, Albert Heijn, Jumbo…" autocomplete="off" />
+      <input id="search" type="search" placeholder="Tesco, Albert Heijn, Jumbo…" autocomplete="off" aria-describedby="search-note" />
     </div>
+    <p class="search-note" id="search-note">Searches are saved without your name, to see which cards to add. Please don't type personal details. <a href="/privacy.html">Privacy</a></p>
 
     <div id="groups"><!-- cards:start -->
       <section class="group">
@@ -432,6 +433,22 @@
       render();
     });
     search.addEventListener('input', render);
+
+    // Log a search once typing pauses, or when the visitor moves on, to see which cards to add.
+    let lastLogged = '';
+    let logTimer;
+    function logSearch() {
+      clearTimeout(logTimer);
+      const q = search.value.trim();
+      if (q.length < 2 || q === lastLogged) return;
+      lastLogged = q;
+      PC.log('search', { query: q });
+    }
+    search.addEventListener('input', () => {
+      clearTimeout(logTimer);
+      logTimer = setTimeout(logSearch, 1500);
+    });
+    addEventListener('pagehide', logSearch);
     render();
   </script>
 </body>

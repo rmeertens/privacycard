@@ -70,6 +70,23 @@
       return next.includes(id);
     },
 
+    // Anonymous counts of card opens, full-screen taps and searches; see privacy.html.
+    // Fire and forget, and only on the live site. A plain-text POST needs no CORS setup.
+    log(type, fields) {
+      if (location.hostname !== 'privacycard.meertens.dev') return;
+      if (/bot|crawl|spider/i.test(navigator.userAgent)) return;
+      try {
+        fetch('https://yao3pjbh6c3ruz2bjeiplv2egq0hdyaz.lambda-url.eu-west-1.on.aws/', {
+          method: 'POST',
+          mode: 'no-cors',
+          credentials: 'omit',
+          referrerPolicy: 'no-referrer',
+          keepalive: true, // still delivered when the visitor moves to another page
+          body: JSON.stringify(Object.assign({ type: type, source: 'web' }, fields))
+        }).catch(() => {});
+      } catch (err) {}
+    },
+
     escape(s) {
       return String(s).replace(/[&<>"']/g, c => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'

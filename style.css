@@ -162,6 +162,8 @@ h2 { font-size: 1.6rem; }
 .search-row input:focus { outline: none; }
 .search-row:focus-within { border-bottom-color: var(--mark); box-shadow: 0 1px 0 var(--mark); }
 
+.search-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--ink-2); }
+
 .group { margin-top: 44px; }
 .group-head {
   display: flex;

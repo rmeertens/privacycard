@@ -45,7 +45,9 @@
     const escHandler = e => { if (e.key === 'Escape') close(); };
     overlay.addEventListener('click', close);
     document.addEventListener('keydown', escHandler);
+    PC.log('fullscreen', { storeId: id });
   }
   document.getElementById('fullscreen').addEventListener('click', openFullscreen);
   img.addEventListener('click', openFullscreen);
+  PC.log('open', { storeId: id });
 })();
