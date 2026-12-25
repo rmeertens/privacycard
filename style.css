@@ -115,7 +115,7 @@ h2 { font-size: 1.6rem; }
 }
 
 .get-app { margin-bottom: 0; }
-.get-app .btn { text-decoration: none; }
+.get-app .btn { text-decoration: none; white-space: nowrap; padding-inline: 16px; }
 
 .intro h1 em {
   font-style: normal;
