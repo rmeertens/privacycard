@@ -3,6 +3,8 @@
 //   cards/<id>/index.html       one static page per card
 //   index.html                  static card list between the cards:start/end markers
 //   sitemap.xml                 pages, blog posts found in blog/ and image entries
+//   tools/lastmod.json          when each page's content last changed, for the sitemap
+// The words on the card pages are in page-text.mjs.
 //   api/v1/cards.json           the card list as data, which the iPhone app checks for changes
 // Run `npm install && npm run build` in tools/ after editing stores.js.
 import fs from 'node:fs';
@@ -11,7 +13,9 @@ import vm from 'node:vm';
 import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { Resvg } from '@resvg/resvg-js';
+import { pageText, customIds } from './page-text.mjs';
 
 const require = createRequire(import.meta.url);
 const JsBarcode = require('jsbarcode');
@@ -243,15 +247,35 @@ const cards = STORES.map(s => {
 }
 
 // ─── Card pages ───────────────────────────────────────────────────
+const known = new Set(STORES.map(s => s.id));
+for (const id of customIds) if (!known.has(id)) throw new Error(`page-text.mjs has text for ${id}, which is not in stores.js`);
+
+for (const c of cards) {
+  c.text = pageText(c.s, {
+    fullName: fullName(c.s),
+    placeName: placeName(c.s),
+    isQR: isQR(c.s),
+    repeated: cards.some(o => o !== c && fullName(o.s) === fullName(c.s)),
+    esc
+  });
+}
+for (const key of ['title', 'description']) {
+  const seen = new Map();
+  for (const c of cards) {
+    const v = c.text[key];
+    if (seen.has(v)) throw new Error(`${c.s.id} and ${seen.get(v)} have the same ${key}: ${v}`);
+    seen.set(v, c.s.id);
+  }
+}
+
 function cardPage(c, i) {
   const s = c.s;
-  const word = codeWord(s);
+  const t = c.text;
   const qr = isQR(s);
-  const where = placeName(s);
-  const pageTitle = `${c.title} — scan without signing up | PrivacyCard`;
-  const desc = `Free ${c.title} for ${where}. Show it at the till to get ${s.program} member prices without registering. Works full screen on your phone.`;
+  const desc = t.description;
   const abs = SITE + c.url;
   const absImg = SITE + c.image;
+  const abroad = cards.filter(o => o !== c && fullName(o.s) === fullName(s));
 
   const country = PC.primaryCountry(s);
   const pool = cards.filter(o => o !== c && PC.primaryCountry(o.s) === country);
@@ -265,9 +289,9 @@ function cardPage(c, i) {
         '@type': 'WebPage',
         '@id': abs,
         url: abs,
-        name: c.title,
+        name: t.heading,
         description: desc,
-        inLanguage: 'en',
+        inLanguage: t.lang,
         isPartOf: { '@type': 'WebSite', name: 'PrivacyCard', url: SITE + '/' },
         primaryImageOfPage: { '@id': absImg }
       },
@@ -276,8 +300,8 @@ function cardPage(c, i) {
         '@id': absImg,
         contentUrl: absImg,
         url: absImg,
-        name: c.title,
-        caption: c.alt,
+        name: t.heading,
+        caption: t.alt,
         width: c.width,
         height: c.height,
         encodingFormat: 'image/png',
@@ -287,30 +311,30 @@ function cardPage(c, i) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Loyalty card barcodes', item: SITE + '/' },
-          { '@type': 'ListItem', position: 2, name: c.title, item: abs }
+          { '@type': 'ListItem', position: 2, name: t.heading, item: abs }
         ]
       }
     ]
   };
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${t.lang}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(pageTitle)}</title>
+  <title>${esc(t.title)}</title>
   <meta name="description" content="${esc(desc)}" />
   <link rel="canonical" href="${abs}" />
   <meta name="robots" content="max-image-preview:large" />
   <meta property="og:site_name" content="PrivacyCard" />
-  <meta property="og:title" content="${esc(c.title)}" />
+  <meta property="og:title" content="${esc(t.heading)}" />
   <meta property="og:description" content="${esc(desc)}" />
   <meta property="og:url" content="${abs}" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="${absImg}" />
   <meta property="og:image:width" content="${c.width}" />
   <meta property="og:image:height" content="${c.height}" />
-  <meta property="og:image:alt" content="${esc(c.alt)}" />
+  <meta property="og:image:alt" content="${esc(t.alt)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" as="image" href="${c.image}" />
 ${HEAD_COMMON}
@@ -330,43 +354,42 @@ ${HEAD_COMMON}
       </nav>
     </header>
 
-    <a class="back-link" href="/">← all cards</a>
+    <a class="back-link" href="/">${t.ui.back}</a>
 
     <main id="card" class="card-panel" data-id="${esc(s.id)}" data-code="${esc(s.code)}">
       <div class="card-head">
-        <h1>${esc(s.name)}</h1>
-        <p class="lead">${esc(s.program)} ${word} · ${esc(s.country)}</p>
+        <h1>${esc(t.label)}</h1>
+        <p class="lead">${t.word} · ${esc(t.place.replace(/^the /, ''))}</p>
       </div>
       <div class="scan-card${PC.isLight(s.color) ? ' light' : ''}" style="--brand:${esc(s.color)}">
         <div class="label"><span>${esc(s.program)}</span><span>${PC.countryCode(s)}</span></div>
         <div class="barcode-stage${qr ? ' qr' : ''}">
-          <img id="barcode" src="${c.image}" width="${c.width}" height="${c.height}" alt="${esc(c.alt)}" />
+          <img id="barcode" src="${c.image}" width="${c.width}" height="${c.height}" alt="${esc(t.alt)}" />
         </div>
       </div>
       <div class="actions">
-        <button class="btn primary" id="fullscreen">Show full screen</button>
-        <button class="btn" id="copy">Copy number</button>
-        <button class="btn" id="favorite" aria-pressed="false">☆ Favorite</button>
+        <button class="btn primary" id="fullscreen">${t.ui.fullscreen}</button>
+        <button class="btn" id="copy">${t.ui.copy}</button>
+        <button class="btn" id="favorite" aria-pressed="false">${t.ui.favorite}</button>
       </div>
       <dl class="card-notes">
-        <dt>Note</dt><dd>${esc(s.note)}</dd>
-        <dt>Tip</dt><dd>Turn your screen brightness up so the scanner reads the ${word} first time.</dd>
-        <dt>Number</dt><dd class="mono">${PC.groupDigits(esc(s.code))}</dd>
+        <dt>${t.ui.note}</dt><dd>${esc(t.note)}</dd>
+        <dt>${t.ui.tip}</dt><dd>${t.ui.tipText}</dd>
+        <dt>${t.ui.number}</dt><dd class="mono">${PC.groupDigits(esc(s.code))}</dd>
       </dl>
 
       <section class="card-more">
-        <h2>How to use this ${esc(c.title)}</h2>
-        <p>
-          This is a shared ${esc(c.title)} for shops in ${esc(where)}.
-          Open this page at the checkout, tap <em>Show full screen</em> and hold your phone
-          under the scanner. You get the ${esc(s.program)} member price without creating an
-          account, installing an app or giving your email address. You can also save the
-          ${word} image to your phone.
-        </p>
-${related.length ? `        <h2>More loyalty cards in ${esc(country)}</h2>
+        <h2>${t.ui.how}</h2>
+${t.paragraphs.map(p => `        <p>${p}</p>`).join('\n')}
+        <p>${t.ui.why}</p>
+${related.length ? `        <h2>${esc(t.ui.related)}</h2>
         <ul class="related">
 ${related.map(o => `          <li><a href="${o.url}">${esc(fullName(o.s))}</a></li>`).join('\n')}
-          <li><a href="/">All ${cards.length} cards</a></li>
+          <li><a href="/">${t.ui.all(cards.length)}</a></li>
+        </ul>
+` : ''}${abroad.length ? `        <h2>${esc(t.ui.abroad)}</h2>
+        <ul class="related">
+${abroad.map(o => `          <li><a href="${o.url}">${esc(o.s.country)}</a></li>`).join('\n')}
         </ul>
 ` : ''}      </section>
     </main>
@@ -384,7 +407,10 @@ ${related.map(o => `          <li><a href="${o.url}">${esc(fullName(o.s))}</a></
 `;
 }
 
-cards.forEach((c, i) => write(`cards/${c.s.id}/index.html`, cardPage(c, i)));
+cards.forEach((c, i) => {
+  c.html = cardPage(c, i);
+  write(`cards/${c.s.id}/index.html`, c.html);
+});
 
 // ─── Home page ────────────────────────────────────────────────────
 // The whole list is static HTML: nothing to download or draw before it shows.
@@ -442,6 +468,18 @@ ${list.map(c => `          <div class="store-card-wrap" data-id="${esc(c.s.id)}"
 
 // ─── Sitemap ──────────────────────────────────────────────────────
 // The blog is written by hand: blog/index.html plus one blog/<slug>/index.html per post.
+// A page's date only moves when its content does, so search engines can trust it. Rebuilding
+// an unchanged site leaves lastmod.json, and so the sitemap, as it was.
+const LASTMOD = path.join(TOOLS, 'lastmod.json');
+const before = fs.existsSync(LASTMOD) ? JSON.parse(fs.readFileSync(LASTMOD, 'utf8')) : {};
+const dates = {};
+function entry(url, html, extra = '') {
+  const hash = createHash('sha256').update(html).digest('hex').slice(0, 16);
+  dates[url] = before[url]?.hash === hash ? before[url] : { hash, date: new Date().toISOString().slice(0, 10) };
+  return `  <url><loc>${SITE}${url}</loc><lastmod>${dates[url].date}</lastmod>${extra}</url>`;
+}
+const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
 const blogPages = ['/blog/', ...fs.readdirSync(path.join(ROOT, 'blog'))
   .filter(d => fs.existsSync(path.join(ROOT, 'blog', d, 'index.html')))
   .sort()
@@ -449,13 +487,14 @@ const blogPages = ['/blog/', ...fs.readdirSync(path.join(ROOT, 'blog'))
 
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>${SITE}/</loc></url>
-  <url><loc>${SITE}/about.html</loc></url>
-  <url><loc>${SITE}/privacy.html</loc></url>
-${blogPages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}
-${cards.map(c => `  <url><loc>${SITE}${c.url}</loc><image:image><image:loc>${SITE}${c.image}</image:loc></image:image></url>`).join('\n')}
+${entry('/', read('index.html'))}
+${entry('/about.html', read('about.html'))}
+${entry('/privacy.html', read('privacy.html'))}
+${blogPages.map(p => entry(p, read(`${p.slice(1)}index.html`))).join('\n')}
+${cards.map(c => entry(c.url, c.html, `<image:image><image:loc>${SITE}${c.image}</image:loc></image:image>`)).join('\n')}
 </urlset>
 `);
+fs.writeFileSync(LASTMOD, JSON.stringify(dates, null, 1) + '\n');
 
 // ─── Card feed ────────────────────────────────────────────────────
 // Installed apps read this, so within v1 only add fields: never rename, remove or retype one.

@@ -1,0 +1,618 @@
+{
+ "/": {
+  "hash": "3450cd6bb2964a0a",
+  "date": "2026-12-26"
+ },
+ "/about.html": {
+  "hash": "b54c3f23cddd0f30",
+  "date": "2026-12-26"
+ },
+ "/privacy.html": {
+  "hash": "40e5ada5ea732e43",
+  "date": "2026-12-26"
+ },
+ "/blog/": {
+  "hash": "dfb5910d3581fa18",
+  "date": "2026-12-26"
+ },
+ "/blog/what-happens-when-your-data-is-stolen/": {
+  "hash": "b7cad54ab9535684",
+  "date": "2026-12-26"
+ },
+ "/cards/tesco/": {
+  "hash": "c9b189c1e08289ee",
+  "date": "2026-12-26"
+ },
+ "/cards/sainsburys/": {
+  "hash": "8d40062c05cf4e03",
+  "date": "2026-12-26"
+ },
+ "/cards/boots/": {
+  "hash": "e945bae648dfbd90",
+  "date": "2026-12-26"
+ },
+ "/cards/coop/": {
+  "hash": "f4ffc39e07fa594c",
+  "date": "2026-12-26"
+ },
+ "/cards/lidl/": {
+  "hash": "bf33c187fd16c0ac",
+  "date": "2026-12-26"
+ },
+ "/cards/waitrose/": {
+  "hash": "9c0d35acdc9d0c5d",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea/": {
+  "hash": "22e7d560919f6b5f",
+  "date": "2026-12-26"
+ },
+ "/cards/morrisons/": {
+  "hash": "e47f23a1f8e3dcfc",
+  "date": "2026-12-26"
+ },
+ "/cards/holland-and-barrett/": {
+  "hash": "760eaed27cb55b5a",
+  "date": "2026-12-26"
+ },
+ "/cards/asda/": {
+  "hash": "1c0a969b97e9a88a",
+  "date": "2026-12-26"
+ },
+ "/cards/iceland/": {
+  "hash": "dcae6adc3d5c832a",
+  "date": "2026-12-26"
+ },
+ "/cards/spar/": {
+  "hash": "7b9c1df333b18aac",
+  "date": "2026-12-26"
+ },
+ "/cards/east-of-england-coop/": {
+  "hash": "47829960768f9742",
+  "date": "2026-12-26"
+ },
+ "/cards/midcounties-coop/": {
+  "hash": "86e2eb3c64e3d0cc",
+  "date": "2026-12-26"
+ },
+ "/cards/southern-coop/": {
+  "hash": "3b83f2c29c1c4075",
+  "date": "2026-12-26"
+ },
+ "/cards/superdrug/": {
+  "hash": "142aa99ca57a9fc7",
+  "date": "2026-12-26"
+ },
+ "/cards/john-lewis/": {
+  "hash": "5fef8e1e105871c7",
+  "date": "2026-12-26"
+ },
+ "/cards/greggs/": {
+  "hash": "7de1641d6cdb5d85",
+  "date": "2026-12-26"
+ },
+ "/cards/starbucks/": {
+  "hash": "89e33d10576121f1",
+  "date": "2026-12-26"
+ },
+ "/cards/bp/": {
+  "hash": "b9c7235fc68ce774",
+  "date": "2026-12-26"
+ },
+ "/cards/shell/": {
+  "hash": "34c6423c235f97de",
+  "date": "2026-12-26"
+ },
+ "/cards/marks-and-spencer/": {
+  "hash": "04d17a76b3dc627b",
+  "date": "2026-12-26"
+ },
+ "/cards/b-and-q/": {
+  "hash": "417de90c1b697483",
+  "date": "2026-12-26"
+ },
+ "/cards/pets-at-home/": {
+  "hash": "be19db14743d03ab",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-uk/": {
+  "hash": "b1953d0d3ec3da4b",
+  "date": "2026-12-26"
+ },
+ "/cards/hobbycraft/": {
+  "hash": "87492888f9fb3e60",
+  "date": "2026-12-26"
+ },
+ "/cards/petplace/": {
+  "hash": "afe0fedf6b3b4ef0",
+  "date": "2026-12-26"
+ },
+ "/cards/hollybush/": {
+  "hash": "dc87352fbef9eec7",
+  "date": "2026-12-26"
+ },
+ "/cards/polhill/": {
+  "hash": "b4fc9fcfef3f0ab2",
+  "date": "2026-12-26"
+ },
+ "/cards/camden-garden/": {
+  "hash": "50e3c4cef767e672",
+  "date": "2026-12-26"
+ },
+ "/cards/squires/": {
+  "hash": "4c524b85030bdf7f",
+  "date": "2026-12-26"
+ },
+ "/cards/ryman/": {
+  "hash": "385c43a5e401590b",
+  "date": "2026-12-26"
+ },
+ "/cards/costa/": {
+  "hash": "cf6c53b9896416b3",
+  "date": "2026-12-26"
+ },
+ "/cards/waterstones/": {
+  "hash": "e11d77a920ffc30c",
+  "date": "2026-12-26"
+ },
+ "/cards/nandos/": {
+  "hash": "7d4c51004c61061c",
+  "date": "2026-12-26"
+ },
+ "/cards/screwfix/": {
+  "hash": "405a215ba01de521",
+  "date": "2026-12-26"
+ },
+ "/cards/matalan/": {
+  "hash": "162ee3c3ece4e375",
+  "date": "2026-12-26"
+ },
+ "/cards/cex/": {
+  "hash": "b611b55b23733b99",
+  "date": "2026-12-26"
+ },
+ "/cards/space-nk/": {
+  "hash": "3b93099cd1004ca2",
+  "date": "2026-12-26"
+ },
+ "/cards/booths/": {
+  "hash": "1a20968e597558de",
+  "date": "2026-12-26"
+ },
+ "/cards/pret/": {
+  "hash": "a0cdfda089488d14",
+  "date": "2026-12-26"
+ },
+ "/cards/adidas/": {
+  "hash": "be343d53fbdbfc25",
+  "date": "2026-12-26"
+ },
+ "/cards/lego/": {
+  "hash": "f7e5c488904687b3",
+  "date": "2026-12-26"
+ },
+ "/cards/deichmann/": {
+  "hash": "b51da9e835f85907",
+  "date": "2026-12-26"
+ },
+ "/cards/schuh/": {
+  "hash": "fc58213ed7f3f4aa",
+  "date": "2026-12-26"
+ },
+ "/cards/uniqlo-uk/": {
+  "hash": "97e0b5368a0b43e2",
+  "date": "2026-12-26"
+ },
+ "/cards/albert-heijn/": {
+  "hash": "f6759b24c4016253",
+  "date": "2026-12-26"
+ },
+ "/cards/jumbo/": {
+  "hash": "bb3f5d40a812bde9",
+  "date": "2026-12-26"
+ },
+ "/cards/kruidvat/": {
+  "hash": "2137a3e4ab6d95b2",
+  "date": "2026-12-26"
+ },
+ "/cards/etos/": {
+  "hash": "96a053914f1092a3",
+  "date": "2026-12-26"
+ },
+ "/cards/gamma/": {
+  "hash": "bf5c427e846a7edb",
+  "date": "2026-12-26"
+ },
+ "/cards/praxis/": {
+  "hash": "a3c919965be9243c",
+  "date": "2026-12-26"
+ },
+ "/cards/karwei/": {
+  "hash": "72db1c143a5dab73",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon/": {
+  "hash": "b64ff622ea7dd633",
+  "date": "2026-12-26"
+ },
+ "/cards/gall-and-gall/": {
+  "hash": "cd55c81e627b57d2",
+  "date": "2026-12-26"
+ },
+ "/cards/ici-paris-xl/": {
+  "hash": "0a9537e8e798ede2",
+  "date": "2026-12-26"
+ },
+ "/cards/dekamarkt/": {
+  "hash": "69e02975d7f095cd",
+  "date": "2026-12-26"
+ },
+ "/cards/welkoop/": {
+  "hash": "c96bb68e33c75818",
+  "date": "2026-12-26"
+ },
+ "/cards/xenos-nl/": {
+  "hash": "4b9632766ed50bd4",
+  "date": "2026-12-26"
+ },
+ "/cards/air-miles/": {
+  "hash": "2ed5dc1d85b868c2",
+  "date": "2026-12-26"
+ },
+ "/cards/primera/": {
+  "hash": "d735c2cc4cf914a5",
+  "date": "2026-12-26"
+ },
+ "/cards/daka/": {
+  "hash": "59a7c91b5e1a86a5",
+  "date": "2026-12-26"
+ },
+ "/cards/toolstation-nl/": {
+  "hash": "12c6f2638c5ee337",
+  "date": "2026-12-26"
+ },
+ "/cards/hubo/": {
+  "hash": "c76516cb8c73436f",
+  "date": "2026-12-26"
+ },
+ "/cards/groenrijk/": {
+  "hash": "59ea21f517a769cd",
+  "date": "2026-12-26"
+ },
+ "/cards/intratuin/": {
+  "hash": "6772c0c8bededaf5",
+  "date": "2026-12-26"
+ },
+ "/cards/hema/": {
+  "hash": "0dc5ade0f800238e",
+  "date": "2026-12-26"
+ },
+ "/cards/scapino/": {
+  "hash": "e8274442b0606160",
+  "date": "2026-12-26"
+ },
+ "/cards/vanharen/": {
+  "hash": "969a7aff24187fd1",
+  "date": "2026-12-26"
+ },
+ "/cards/hornbach/": {
+  "hash": "07f78df17c880596",
+  "date": "2026-12-26"
+ },
+ "/cards/lidl-nl/": {
+  "hash": "dbcbbba5662c63b6",
+  "date": "2026-12-26"
+ },
+ "/cards/holland-and-barrett-nl/": {
+  "hash": "02110bd9dd6172ed",
+  "date": "2026-12-26"
+ },
+ "/cards/plus-nl/": {
+  "hash": "3d5a2166abfc1ab7",
+  "date": "2026-12-26"
+ },
+ "/cards/vomar-nl/": {
+  "hash": "4aa5b6c22a4778f5",
+  "date": "2026-12-26"
+ },
+ "/cards/kruidvat-nl/": {
+  "hash": "24c9cbd228a0118c",
+  "date": "2026-12-26"
+ },
+ "/cards/intersport-nl/": {
+  "hash": "7913607cc913a6ed",
+  "date": "2026-12-26"
+ },
+ "/cards/canda-nl/": {
+  "hash": "aba9a5cc30e5764d",
+  "date": "2026-12-26"
+ },
+ "/cards/uniqlo-nl/": {
+  "hash": "f73499e12bc0cc6f",
+  "date": "2026-12-26"
+ },
+ "/cards/mediamarkt-nl/": {
+  "hash": "09983aa6c639cfc8",
+  "date": "2026-12-26"
+ },
+ "/cards/hoogvliet/": {
+  "hash": "8e4f1cf0de89fffa",
+  "date": "2026-12-26"
+ },
+ "/cards/hunkemoller-nl/": {
+  "hash": "556de63f4d1f87b1",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-nl/": {
+  "hash": "7e92366403c22379",
+  "date": "2026-12-26"
+ },
+ "/cards/brico/": {
+  "hash": "c5819b2bac6a810c",
+  "date": "2026-12-26"
+ },
+ "/cards/gamma-be/": {
+  "hash": "9c1e6edf8d8a9311",
+  "date": "2026-12-26"
+ },
+ "/cards/lidl-be/": {
+  "hash": "1f8f9c1310d5b336",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-be/": {
+  "hash": "0978a844c7a0cd41",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-be/": {
+  "hash": "61e6b2309968dd6b",
+  "date": "2026-12-26"
+ },
+ "/cards/hunkemoller-be/": {
+  "hash": "66f6dc78d4447e7b",
+  "date": "2026-12-26"
+ },
+ "/cards/lidl-de/": {
+  "hash": "a9c4de1621d9804c",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-de/": {
+  "hash": "b588b195d13a23a5",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-de/": {
+  "hash": "dfb762d2f59d14e8",
+  "date": "2026-12-26"
+ },
+ "/cards/c-and-a-de/": {
+  "hash": "ce35277bba963d83",
+  "date": "2026-12-26"
+ },
+ "/cards/mediamarkt-de/": {
+  "hash": "9b865685113e193b",
+  "date": "2026-12-26"
+ },
+ "/cards/saturn/": {
+  "hash": "c65e04ce7648f94a",
+  "date": "2026-12-26"
+ },
+ "/cards/hunkemoller-de/": {
+  "hash": "2b3934c364753520",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-fr/": {
+  "hash": "31e6a647c78f8c74",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-fr/": {
+  "hash": "2f81c73664b4b370",
+  "date": "2026-12-26"
+ },
+ "/cards/monoprix/": {
+  "hash": "f0d8be676670d5ff",
+  "date": "2026-12-26"
+ },
+ "/cards/picard/": {
+  "hash": "5a508560f10a1a03",
+  "date": "2026-12-26"
+ },
+ "/cards/hunkemoller-fr/": {
+  "hash": "03b2b5ef7ed9ce78",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-es/": {
+  "hash": "1f34ff2898b3dbe1",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-es/": {
+  "hash": "8c6663d82b04e6ed",
+  "date": "2026-12-26"
+ },
+ "/cards/dia-es/": {
+  "hash": "c1e9dbd8d6b1454b",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-it/": {
+  "hash": "4e582f523db7cbb9",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-it/": {
+  "hash": "43a9c2ae62b107b4",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-at/": {
+  "hash": "2f850f317cb55261",
+  "date": "2026-12-26"
+ },
+ "/cards/mediamarkt-at/": {
+  "hash": "d4afeab017cc4636",
+  "date": "2026-12-26"
+ },
+ "/cards/mediamarkt-be/": {
+  "hash": "8fe9b0d5e3405cc3",
+  "date": "2026-12-26"
+ },
+ "/cards/hunkemoller-at/": {
+  "hash": "0815735de7e351f4",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-pl/": {
+  "hash": "4ed7c1e53cd1235e",
+  "date": "2026-12-26"
+ },
+ "/cards/mediamarkt-pl/": {
+  "hash": "60103c55d9647898",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-hu/": {
+  "hash": "7e27ddcaeb8fbcfb",
+  "date": "2026-12-26"
+ },
+ "/cards/decathlon-hr/": {
+  "hash": "103b2b9fc3ec866d",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-at/": {
+  "hash": "183ba950f1148a49",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-pl/": {
+  "hash": "5bb2251c168acfa2",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-sk/": {
+  "hash": "3d7d4a0192a157f8",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-hu/": {
+  "hash": "ffebae14a151de2d",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-hr/": {
+  "hash": "e04bec468778d455",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-ro/": {
+  "hash": "397d17488ad8e4d9",
+  "date": "2026-12-26"
+ },
+ "/cards/mol-move-hu/": {
+  "hash": "389989acdae4c9f6",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-us/": {
+  "hash": "c2a5ea3c8ef61c0f",
+  "date": "2026-12-26"
+ },
+ "/cards/kroger/": {
+  "hash": "d964d53781c852f7",
+  "date": "2026-12-26"
+ },
+ "/cards/barnes-noble-us/": {
+  "hash": "d8187527e74abe34",
+  "date": "2026-12-26"
+ },
+ "/cards/walgreens-us/": {
+  "hash": "374cf54bdb11d42d",
+  "date": "2026-12-26"
+ },
+ "/cards/staples-us/": {
+  "hash": "a0e83e33a8103816",
+  "date": "2026-12-26"
+ },
+ "/cards/ace-hardware-us/": {
+  "hash": "549da378446fdf3d",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-ca/": {
+  "hash": "95cb9b76bc39c3a6",
+  "date": "2026-12-26"
+ },
+ "/cards/ikea-ie/": {
+  "hash": "207babcf9807265d",
+  "date": "2026-12-26"
+ },
+ "/cards/dunnes-stores/": {
+  "hash": "911ab442a024ba6a",
+  "date": "2026-12-26"
+ },
+ "/cards/supervalu/": {
+  "hash": "9f6a64428a3d1c50",
+  "date": "2026-12-26"
+ },
+ "/cards/lidl-ie/": {
+  "hash": "e85c4c464e25b7a8",
+  "date": "2026-12-26"
+ },
+ "/cards/boots-ie/": {
+  "hash": "561c32a9d2ca7fbb",
+  "date": "2026-12-26"
+ },
+ "/cards/holland-and-barrett-ie/": {
+  "hash": "680e38113ada863d",
+  "date": "2026-12-26"
+ },
+ "/cards/subway-ie/": {
+  "hash": "51267e3205875584",
+  "date": "2026-12-26"
+ },
+ "/cards/billa-cz/": {
+  "hash": "c00496c872877f2e",
+  "date": "2026-12-26"
+ },
+ "/cards/rossmann-cz/": {
+  "hash": "5db3b51ab4f09f0f",
+  "date": "2026-12-26"
+ },
+ "/cards/billa-sk/": {
+  "hash": "4f8b2d9374934f7f",
+  "date": "2026-12-26"
+ },
+ "/cards/coop-jednota/": {
+  "hash": "29670d67dbe96e65",
+  "date": "2026-12-26"
+ },
+ "/cards/teta-sk/": {
+  "hash": "3430424cad572b9f",
+  "date": "2026-12-26"
+ },
+ "/cards/benu-sk/": {
+  "hash": "ae9152e311c47a7f",
+  "date": "2026-12-26"
+ },
+ "/cards/nay-sk/": {
+  "hash": "20021cd3f9fe81e9",
+  "date": "2026-12-26"
+ },
+ "/cards/slovnaft/": {
+  "hash": "b4ac8220ff810385",
+  "date": "2026-12-26"
+ },
+ "/cards/kaufland-sk/": {
+  "hash": "70bc1f49f5fd2c4b",
+  "date": "2026-12-26"
+ },
+ "/cards/dracik-sk/": {
+  "hash": "42ad842ba13a1a8a",
+  "date": "2026-12-26"
+ },
+ "/cards/gate-sk/": {
+  "hash": "3e8b5b5e1511b6f8",
+  "date": "2026-12-26"
+ },
+ "/cards/kraj-sk/": {
+  "hash": "3e23573613b9cf6b",
+  "date": "2026-12-26"
+ },
+ "/cards/terno-sk/": {
+  "hash": "75ec6e8a985dc6ec",
+  "date": "2026-12-26"
+ },
+ "/cards/plus-lekaren-sk/": {
+  "hash": "a590f4796bf458af",
+  "date": "2026-12-26"
+ },
+ "/cards/chedraui-mx/": {
+  "hash": "37493a5a6d0232ad",
+  "date": "2026-12-26"
+ }
+}

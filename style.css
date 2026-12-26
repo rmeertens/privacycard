@@ -412,6 +412,7 @@ h2 { font-size: 1.6rem; }
 .card-more { max-width: 620px; margin-top: 44px; padding-top: 6px; border-top: 1px dashed var(--rule); }
 .card-more h2 { margin: 26px 0 8px; font-size: 1.25rem; }
 .card-more p { color: var(--ink-2); margin: 0; }
+.card-more p + p { margin-top: 10px; }
 .related { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2); }
 
 /* ─── Prose (about) ────────────────────────────────────────────── */

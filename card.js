@@ -5,11 +5,14 @@
   if (!card || !img) return;
   const id = card.dataset.id;
   const code = card.dataset.code;
+  const text = document.documentElement.lang === 'nl'
+    ? { on: '★ Favoriet', off: '☆ Favoriet', copied: 'Gekopieerd', hint: 'tik ergens om te sluiten · tik op de code om te draaien' }
+    : { on: '★ Favorited', off: '☆ Favorite', copied: 'Copied', hint: 'tap anywhere to close · tap the code to rotate' };
 
   const favoriteButton = document.getElementById('favorite');
   function updateFavoriteButton() {
     const active = PC.isFavorite(id);
-    favoriteButton.textContent = active ? '★ Favorited' : '☆ Favorite';
+    favoriteButton.textContent = active ? text.on : text.off;
     favoriteButton.setAttribute('aria-pressed', active ? 'true' : 'false');
   }
   updateFavoriteButton();
@@ -22,7 +25,7 @@
     navigator.clipboard.writeText(code).then(() => {
       const b = document.getElementById('copy');
       const old = b.textContent;
-      b.textContent = 'Copied';
+      b.textContent = text.copied;
       setTimeout(() => b.textContent = old, 1500);
     });
   });
@@ -34,7 +37,7 @@
     big.removeAttribute('id');
     const hint = document.createElement('div');
     hint.className = 'scan-hint';
-    hint.textContent = 'tap anywhere to close · tap the code to rotate';
+    hint.textContent = text.hint;
     overlay.append(big, hint);
     document.body.appendChild(overlay);
     big.addEventListener('click', e => {

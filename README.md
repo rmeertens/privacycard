@@ -35,6 +35,10 @@ cd tools && npm install && npm run build
 A GitHub Actions check fails when `stores.js` and the generated files are out
 of sync.
 
+The titles, descriptions and text on the card pages, including the Dutch ones, are in
+[`tools/page-text.mjs`](./tools/page-text.mjs). The build stops when two cards end up with the same
+title or description. It keeps the date each page last changed in `tools/lastmod.json`; commit that too.
+
 ## Add a blog post
 
 Posts are plain HTML. Copy an existing `blog/<slug>/index.html`, link the new
