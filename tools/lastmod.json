@@ -12,11 +12,15 @@
   "date": "2026-12-26"
  },
  "/blog/": {
-  "hash": "dfb5910d3581fa18",
+  "hash": "99f0aff7dd0a4df9",
   "date": "2026-12-26"
  },
  "/blog/what-happens-when-your-data-is-stolen/": {
   "hash": "b7cad54ab9535684",
+  "date": "2026-12-26"
+ },
+ "/blog/what-your-loyalty-card-knows-about-you/": {
+  "hash": "5aaeb0a6f941a074",
   "date": "2026-12-26"
  },
  "/cards/tesco/": {
