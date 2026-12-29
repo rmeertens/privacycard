@@ -135,7 +135,8 @@ export function pageText(s, { fullName, placeName, isQR, repeated, esc }) {
         related: `Meer klantenkaarten in ${NL_PLACES[places[0]]}`,
         all: n => `Alle ${n} kaarten`,
         abroad: `${s.name} in andere landen`,
-        why: 'Waarom geen eigen account? Lees <a href="/blog/what-happens-when-your-data-is-stolen/" hreflang="en">wat er gebeurt als je gegevens worden gestolen</a> (in het Engels).'
+        why: 'Waarom geen eigen account? Lees <a href="/blog/what-happens-when-your-data-is-stolen/" hreflang="en">wat er gebeurt als je gegevens worden gestolen</a> en <a href="/blog/what-your-loyalty-card-knows-about-you/" hreflang="en">wat je klantenkaart over je bijhoudt</a> (in het Engels).',
+        elsewhere: 'Klantenkaarten in andere landen'
       }
     };
   }
@@ -174,7 +175,8 @@ export function pageText(s, { fullName, placeName, isQR, repeated, esc }) {
       related: `More loyalty cards in ${/^(Netherlands|United )/.test(places[0]) ? 'the ' : ''}${places[0]}`,
       all: n => `All ${n} cards`,
       abroad: `${s.name} in other countries`,
-      why: 'Why not sign up yourself? Read <a href="/blog/what-happens-when-your-data-is-stolen/">what happens when your data is stolen</a>.'
+      why: 'Why not sign up yourself? Read <a href="/blog/what-happens-when-your-data-is-stolen/">what happens when your data is stolen</a> and <a href="/blog/what-your-loyalty-card-knows-about-you/">what your loyalty card records about you</a>.',
+      elsewhere: 'Loyalty cards in other countries'
     }
   };
 }

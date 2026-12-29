@@ -268,6 +268,22 @@ for (const key of ['title', 'description']) {
   }
 }
 
+// Cards from countries with few cards get few links from "more cards in this country", and Google visits
+// pages with few links last. Every page therefore also links to some of those, each time the next ones.
+const perCountry = {};
+for (const c of cards) (perCountry[PC.primaryCountry(c.s)] ??= []).push(c);
+const fewLinks = cards.filter(c => perCountry[PC.primaryCountry(c.s)].length <= 12);
+const ELSEWHERE = 5;
+
+function elsewhere(c, i, skip) {
+  const picked = [];
+  for (let k = 0; k < fewLinks.length && picked.length < ELSEWHERE; k++) {
+    const o = fewLinks[(i * ELSEWHERE + k) % fewLinks.length];
+    if (PC.primaryCountry(o.s) !== PC.primaryCountry(c.s) && !skip.includes(o)) picked.push(o);
+  }
+  return picked;
+}
+
 function cardPage(c, i) {
   const s = c.s;
   const t = c.text;
@@ -281,6 +297,7 @@ function cardPage(c, i) {
   const pool = cards.filter(o => o !== c && PC.primaryCountry(o.s) === country);
   const from = pool.findIndex(o => cards.indexOf(o) > i);
   const related = (from < 0 ? pool : pool.slice(from).concat(pool.slice(0, from))).slice(0, 12);
+  const others = elsewhere(c, i, abroad);
 
   const ld = {
     '@context': 'https://schema.org',
@@ -391,7 +408,11 @@ ${related.map(o => `          <li><a href="${o.url}">${esc(fullName(o.s))}</a></
         <ul class="related">
 ${abroad.map(o => `          <li><a href="${o.url}">${esc(o.s.country)}</a></li>`).join('\n')}
         </ul>
-` : ''}      </section>
+` : ''}        <h2>${esc(t.ui.elsewhere)}</h2>
+        <ul class="related">
+${others.map(o => `          <li><a href="${o.url}">${esc(fullName(o.s))}, ${esc(o.s.country)}</a></li>`).join('\n')}
+${related.length ? '' : `          <li><a href="/">${t.ui.all(cards.length)}</a></li>\n`}        </ul>
+      </section>
     </main>
 
     <footer>
